@@ -207,7 +207,8 @@ export function LiveUi({
     );
     return placed === -1 ? UNPLACED : placed;
   }, []);
-  const answers = useBlockAnswerTarget(target, stateKey, superseded === true, place);
+  const count = useCallback(() => blockRoot.current?.querySelectorAll("[data-genui-question]").length ?? 0, []);
+  const answers = useBlockAnswerTarget(target, stateKey, superseded === true, place, count);
 
   const { roots, diagnostics } = useMemo(() => evaluate(program, state, data), [program, state, data]);
   // Memoized elements let React skip the tree when only a parent re-renders.
@@ -281,6 +282,8 @@ export function useBlockAnswerTarget(
   stateKey: string,
   superseded: boolean,
   position: (question: string) => number,
+  /** How many questions the block shows now; without it (app blocks) no question is ever alone. */
+  questions?: () => number,
 ): Answers {
   const sheet = target.kind === "thread" ? sheetFor(target.threadId) : GALLERY_SHEET;
   const block = useBlockAnswers(sheet, stateKey);
@@ -290,12 +293,14 @@ export function useBlockAnswerTarget(
     if (superseded) sheet.supersede(stateKey);
   }, [superseded, sheet, stateKey, block]);
   const stage = useCallback(
-    async (question: string, answer: { readonly text: string; readonly selection: Selection } | null) => {
+    async (question: string, answer: { readonly text: string; readonly selection: Selection } | null, options?: { readonly now?: boolean }) => {
       if (answer === null) {
         sheet.withdraw(stateKey, question);
         return;
       }
-      if (mode === "direct" && target.kind === "thread") {
+      // `now` is a click on a block's lone answer button: it sends from a composer's thread too, but never from a block the thread moved past.
+      const now = options?.now === true && mode === "composer" && !superseded;
+      if ((mode === "direct" || now) && target.kind === "thread") {
         // No composer for the thread: the pick is the user's message, as before answers were staged.
         try {
           await target.send(answer.text);
@@ -316,11 +321,12 @@ export function useBlockAnswerTarget(
         selection: answer.selection,
       });
     },
-    [sheet, stateKey, mode, target, position],
+    [sheet, stateKey, mode, target, position, superseded],
   );
+  const alone = useCallback((question: string) => questions !== undefined && questions() === 1 && position(question) === 0, [questions, position]);
   return useMemo<Answers>(
-    () => ({ staged: block.staged, sent: block.sent, target: mode, stage }),
-    [block.staged, block.sent, mode, stage],
+    () => ({ staged: block.staged, sent: block.sent, target: mode, stage, alone }),
+    [block.staged, block.sent, mode, stage, alone],
   );
 }
 

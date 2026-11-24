@@ -46,7 +46,7 @@ import { formatNumber, TONE_PILL, type Props, type Tone } from "../values";
 import { actionIntent, sendEffect } from "./action-logic";
 import { niceScale } from "./chartMath";
 import { CheckMark, ErrorLine } from "./display";
-import { ActionGlyph, ActionHint, Button, ButtonGroup, CAPTION, FIELD, FOCUS_RING, InMessageLine, SentLine } from "./inputs";
+import { ActionGlyph, ActionHint, Button, ButtonGroup, CAPTION, FIELD, FOCUS_RING, ClosedLine, InMessageLine, SentLine } from "./inputs";
 import { RISE, useEntrance } from "./motion";
 import { ICON_BUTTON, Panel, QuietLine, ShowAll } from "./projectKit";
 
@@ -302,7 +302,11 @@ export function Plan({ props }: { props: Props }) {
         <div className="border-t border-border px-3 py-2.5 [&_.truncate]:whitespace-normal [&_p]:items-start [&_svg]:mt-1">
           <SentLine text={answered.question !== null || answered.text === message ? answered.text : null} />
         </div>
-      ) : closed ? null : (
+      ) : closed ? (
+        <div className="border-t border-border px-3 py-2.5">
+          <ClosedLine />
+        </div>
+      ) : (
         <div data-genui-question={question} className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-border px-3 py-3">
           {/* The caption beside it already quotes the approval. */}
           <ActionHint hint={actionIntent([{ kind: "action", type: "send", text: message }], { send: sendEffect(target, true, approved), shown: message }).hint}>

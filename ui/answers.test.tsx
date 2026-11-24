@@ -376,6 +376,13 @@ describe("the composer is the answer sheet", () => {
     expect(within(block2).getByText("Sent")).toBeTruthy();
   });
 
+  it("says a Form was closed, not sent, when the thread moves on before it is answered", () => {
+    supersede();
+    expect(within(block2).getByText("Closed when you replied")).toBeTruthy();
+    expect(within(block2).queryByText("Sent")).toBeNull();
+    expect(within(block2).getByRole("checkbox", { name: "CSV" }).closest("fieldset")?.disabled).toBe(true);
+  });
+
   it("writes a staged Form's last typing before a send: on leaving the field, and on Enter", () => {
     fireEvent.click(within(block2).getByRole("checkbox", { name: "CSV" }));
     const name = within(block2).getByLabelText("Project name");
@@ -433,5 +440,52 @@ describe("the composer is the answer sheet", () => {
     expect(bb.send).toHaveBeenCalledWith({ threadId: `thr_${thread}`, mode: "queue-if-active", input: [{ type: "text", text: "Pro", mentions: [] }] });
     // The Form keeps a fixed Send button there.
     expect(within(block2).getByRole("button", { name: "Send" })).toBeTruthy();
+  });
+
+  describe("a lone answer button", () => {
+    const message = (id: string) => ({ id: `${id}:assistant:9`, threadId: id, turnId: "turn", projectId: "project" });
+    const lone = (id: string, code: string) =>
+      render(<SlotFence language="ui" status="closed" code={code} index={0} message={message(id)} Original={() => <pre />} />).container;
+
+    it("sends at once through the thread, marks it sent, and stages nothing", async () => {
+      const id = `thr_${thread}`;
+      const block = lone(id, `Card("Done?", [Button("Archive")])`);
+      await act(async () => {
+        fireEvent.click(within(block).getByRole("button", { name: "Archive" }));
+      });
+      expect(bb.send).toHaveBeenCalledTimes(1);
+      expect(bb.send).toHaveBeenCalledWith({ threadId: id, mode: "queue-if-active", input: [{ type: "text", text: "Archive", mentions: [] }] });
+      expect(fake.composer.draft.text).toBe("");
+    });
+
+    it("still stages when the block has two answer buttons or another question", async () => {
+      const two = lone(`thr_${thread}`, `Card("Pick", [Button("A"), Button("B")])`);
+      await act(async () => {
+        fireEvent.click(within(two).getByRole("button", { name: "A" }));
+      });
+      expect(bb.send).not.toHaveBeenCalled();
+      expect(fake.composer.draft.text).toContain("A");
+    });
+
+    it("never sends from a block the thread moved past", async () => {
+      supersede();
+      const block = lone(`thr_${thread}`, `Card("Done?", [Button("Archive")])`);
+      // The closed block folds its choice away; if one lingered, a click must still send nothing.
+      await act(async () => {
+        const left = within(block).queryByRole("button", { name: "Archive" });
+        if (left !== null) fireEvent.click(left);
+      });
+      expect(bb.send).not.toHaveBeenCalled();
+    });
+
+    it("says it sends now on hover, and a pair says it adds to the message", async () => {
+      const block = lone(`thr_${thread}`, `Card("Done?", [Button("Archive")])`);
+      await act(async () => {
+        fireEvent.pointerEnter(within(block).getByRole("button", { name: "Archive" }));
+        fireEvent.focus(within(block).getByRole("button", { name: "Archive" }));
+      });
+      expect(document.body.textContent).toContain("Send as your reply");
+      expect(document.body.textContent).not.toContain("Add to your message");
+    });
   });
 });

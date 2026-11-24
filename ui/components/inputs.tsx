@@ -319,7 +319,9 @@ export function Checklist({ props }: { props: Props }) {
  * for a button that is not an open choice (links, copies, Set, or a closed
  * question); else whether it is the picked choice and how to toggle it.
  */
-const ChoiceContext = createContext<{ readonly pressed: boolean; toggle(text: string): void } | null | undefined>(undefined);
+const ChoiceContext = createContext<
+  { readonly pressed: boolean; toggle(text: string): void; /** Whether this is the block's only answer control: its tap sends at once. Read on hover and click only. */ alone(): boolean } | null | undefined
+>(undefined);
 
 /**
  * A Button wherever it appears: inside a ButtonGroup it is a plain button;
@@ -353,14 +355,17 @@ function ButtonView({ props }: { props: Props }) {
   // off: measured as the pointer arrives or focus lands, before the hint opens.
   const labelRef = useRef<HTMLSpanElement>(null);
   const [clipped, setClipped] = useState(false);
+  // Whether a tap sends at once: asked as the pointer arrives, like the clipping, never while rendering.
+  const [alone, setAlone] = useState(false);
   const measure = () => {
     const span = labelRef.current;
     if (span !== null) setClipped(span.scrollWidth > span.clientWidth);
+    setAlone(picks && choice.alone());
   };
   // A button without an action answers with its own label.
   const intended: readonly Action[] = props.action === undefined ? [{ kind: "action", type: "send", text: label }] : actions;
   const { glyph, hint } = actionIntent(intended, {
-    send: sendEffect(target, picks, pressed),
+    send: sendEffect(alone && target === "composer" ? "direct" : target, picks, pressed),
     shown: clipped ? undefined : label,
   });
   // The spec's icon says what the button is about, the glyph at its end what
@@ -491,6 +496,15 @@ export function SentLine({ text }: { text: string | null }) {
   );
 }
 
+/** What a question says when the thread moved on before it was answered. */
+export function ClosedLine() {
+  return (
+    <p role="status" className="m-0 text-[13px] leading-5 text-muted-foreground">
+      Closed when you replied
+    </p>
+  );
+}
+
 /**
  * The one cue under a question whose answer is staged: it is in the user's
  * message, and goes when they send it. In the gallery, where it would go.
@@ -554,11 +568,13 @@ function answerTexts(props: Props): string[] {
  * `question` names it where the buttons' keys are not node keys.
  */
 export function ButtonGroup({ buttons, question: given }: { buttons: readonly GroupedButton[]; question?: string }) {
-  const { staged, sent, stage } = useAnswers();
+  const answers = useAnswers();
+  const { staged, sent, stage } = answers;
   const question = given ?? `buttons:${buttons[0]?.key ?? ""}`;
   const texts = buttons.map(({ props }) => answerTexts(props));
   const choice = texts.map((answers) => answers.length > 0);
   const { closed, gone } = useClosedChoices(question);
+  const lone = () => choice.filter(Boolean).length === 1 && answers.alone(question);
   const answered = sentFor(sent, question, (answer) => texts.some((answers) => answers.includes(answer)));
   const entry = staged.get(question);
   const picked = entry === undefined ? -1 : buttons.findIndex((button) => button.key === entry.selection);
@@ -595,7 +611,9 @@ export function ButtonGroup({ buttons, question: given }: { buttons: readonly Gr
                     open
                       ? {
                           pressed: index === picked,
-                          toggle: (answer) => stage(question, index === picked ? null : { text: answer, selection: button.key }),
+                          toggle: (answer) =>
+                            stage(question, index === picked ? null : { text: answer, selection: button.key }, { now: index !== picked && lone() }),
+                          alone: lone,
                         }
                       : null
                   }

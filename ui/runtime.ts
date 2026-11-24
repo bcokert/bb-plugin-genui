@@ -128,7 +128,13 @@ export interface Answers {
    */
   readonly target: "composer" | "gallery" | "direct";
   /** Stages `answer` as the answer to `question`, or withdraws it (null). With target "direct", sends it; resolves once sent (failures are shown, never thrown). */
-  stage(question: string, answer: { readonly text: string; readonly selection: Selection } | null): Promise<void>;
+  stage(question: string, answer: { readonly text: string; readonly selection: Selection } | null, options?: { readonly now?: boolean }): Promise<void>;
+  /**
+   * Whether `question` is the only question on screen in this block, read when
+   * called (a hover, a click), never while rendering. A lone answer button
+   * sends at once (`stage` with `now`) instead of staging.
+   */
+  alone(question: string): boolean;
 }
 
 export const AnswersContext = createContext<Answers | null>(null);

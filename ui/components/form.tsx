@@ -6,7 +6,7 @@ import { RenderNodes } from "../render";
 import { NodeKeyContext, questionClosed, sentFor, useAnswers, UiRuntimeContext, useUiRuntime, type UiRuntime } from "../runtime";
 import { nodes, type Props } from "../values";
 import { actionIntent } from "./action-logic";
-import { ActionGlyph, ActionHint, InMessageLine, SentLine } from "./inputs";
+import { ActionGlyph, ActionHint, ClosedLine, InMessageLine, SentLine } from "./inputs";
 
 /**
  * Disabled fields keep their values legible: no UA graying (Safari dims
@@ -14,6 +14,9 @@ import { ActionGlyph, ActionHint, InMessageLine, SentLine } from "./inputs";
  */
 const READ_ONLY =
   "[&_:disabled]:cursor-default [&_input:disabled]:opacity-100 [&_select:disabled]:opacity-100 [&_textarea:disabled]:opacity-100 [&_input:disabled]:[-webkit-text-fill-color:currentColor] [&_textarea:disabled]:[-webkit-text-fill-color:currentColor]";
+
+/** A form the thread moved on from unanswered: dimmed, with nothing that looks pressable. */
+const CLOSED_UNANSWERED = "opacity-60 [&_:disabled]:hover:!bg-transparent [&_:disabled]:hover:!border-inherit";
 
 /** How long typing pauses before a text field's answer is staged. */
 const TYPING_PAUSE_MS = 300;
@@ -93,12 +96,16 @@ export function Form({ props }: { props: Props }) {
       onBlur={flushAnswers}
       className={`m-0 flex min-w-0 flex-col gap-4 border-0 p-0 ${READ_ONLY}`}
     >
-      <UiRuntimeContext value={inner}>
-        <RenderNodes nodes={nodes(props.children)} />
-      </UiRuntimeContext>
+      <div className={`flex min-w-0 flex-col gap-4 ${closed && !answered ? CLOSED_UNANSWERED : ""}`}>
+        <UiRuntimeContext value={inner}>
+          <RenderNodes nodes={nodes(props.children)} />
+        </UiRuntimeContext>
+      </div>
       {answered ? (
         <SentLine text={null} />
-      ) : closed ? null : target === "direct" ? (
+      ) : closed ? (
+        <ClosedLine />
+      ) : target === "direct" ? (
         // The hint quotes the answers the button posts: one line per field.
         <ActionHint hint={actionIntent([{ kind: "action", type: "send", text: message }], { send: "send" }).hint}>
           <BaseButton
