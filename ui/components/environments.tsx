@@ -339,10 +339,10 @@ function EnvironmentRow({
         </span>
         <span className="min-w-0 truncate text-[11px] leading-4 text-muted-foreground">{kindLabel(environment)}</span>
         {environment.current ? (
-          <span className={cn("shrink-0 rounded-full px-1.5 py-px text-[10.5px] font-medium leading-4", TONE_PILL.info)}>this thread</span>
+          <span className={cn("shrink-0 rounded-[var(--cl-radius-sm,9999px)] px-1.5 py-px text-[10.5px] font-medium leading-4", TONE_PILL.info)}>this thread</span>
         ) : null}
         {life === null ? null : (
-          <span className={cn("shrink-0 rounded-full px-1.5 py-px text-[10.5px] font-medium leading-4", TONE_PILL[LIFE_TONE[environment.life]])}>{life}</span>
+          <span className={cn("shrink-0 rounded-[var(--cl-radius-sm,9999px)] px-1.5 py-px text-[10.5px] font-medium leading-4", TONE_PILL[LIFE_TONE[environment.life]])}>{life}</span>
         )}
       </span>
       {environment.activeAt === null ? null : (
@@ -536,7 +536,7 @@ function PullFact({ pull }: { pull: EnvironmentPull }) {
       <span>{PR_STATE_LABEL[pr.state]}</span>
       {checksShown && pr.checks.state !== "no_checks" ? (
         <span className="flex items-center gap-1">
-          <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full", TONE_DOT[CHECKS_TONE[pr.checks.state]], pr.checks.state === "pending" && "animate-pulse motion-reduce:animate-none")} />
+          <span aria-hidden className={cn("size-1.5 shrink-0 rounded-[var(--cl-radius-sm,9999px)]", TONE_DOT[CHECKS_TONE[pr.checks.state]], pr.checks.state === "pending" && "animate-pulse motion-reduce:animate-none")} />
           {CHECKS_LABEL[pr.checks.state].replace("Checks ", "checks ")}
         </span>
       ) : null}

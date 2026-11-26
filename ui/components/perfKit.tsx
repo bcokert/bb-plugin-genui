@@ -71,7 +71,7 @@ export function Segmented<T extends string>({
           aria-pressed={option.value === value}
           onClick={() => onChange(option.value)}
           className={cn(
-            "cursor-pointer rounded-[5px] px-2 text-xs leading-5 transition-colors duration-150",
+            "cursor-pointer rounded-[var(--cl-radius-lg,5px)] px-2 text-xs leading-5 transition-colors duration-150",
             FOCUS_RING,
             option.value === value ? "bg-background font-medium text-foreground shadow-[0_1px_2px_rgb(0_0_0/0.08)]" : "text-muted-foreground hover:text-foreground",
           )}

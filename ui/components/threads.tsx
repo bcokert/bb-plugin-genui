@@ -129,7 +129,7 @@ export function LiveDot({ tone, live }: { tone: Tone; live: boolean }) {
     <span
       aria-hidden
       className={cn(
-        "inline-flex size-2 shrink-0 rounded-full",
+        "inline-flex size-2 shrink-0 rounded-[var(--cl-radius-sm,9999px)]",
         TONE_DOT[tone],
         live && "animate-pulse shadow-[0_0_0_3px_color-mix(in_oklch,var(--color-timeline-accent,var(--primary))_22%,transparent)] motion-reduce:animate-none",
       )}
@@ -349,7 +349,7 @@ function LatestMessage({ threadId, message, onOpen }: { threadId: string; messag
 function MissingRow({ id }: { id: string }) {
   return (
     <li className="flex min-w-0 items-center gap-2.5 border-b border-border/60 px-3 py-2 last:border-b-0">
-      <span aria-hidden className="size-2 shrink-0 rounded-full border border-muted-foreground/50" />
+      <span aria-hidden className="size-2 shrink-0 rounded-[var(--cl-radius-sm,9999px)] border border-muted-foreground/50" />
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="truncate font-mono text-xs leading-5 text-muted-foreground">{id}</span>
         <span className="text-[11px] leading-4 text-muted-foreground">Not found in this project</span>

@@ -486,7 +486,7 @@ function FunnelBar({ width, color, index }: { width: number; color: string; inde
   return (
     <div
       ref={ref}
-      className="h-full min-w-[3px] rounded-[5px] transition-[width] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
+      className="h-full min-w-[3px] rounded-[var(--cl-radius-lg,5px)] transition-[width] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
       style={{ width: `${width * 100}%`, background: color }}
     />
   );
@@ -752,7 +752,7 @@ export function HeatmapChart({ labels, series, unit }: { labels: string[]; serie
       <div aria-hidden className="flex items-center justify-end gap-2 text-[10.5px] tabular-nums text-muted-foreground">
         <span>{withUnit(COMPACT_FORMAT.format(range.min), unit)}</span>
         <span
-          className="h-2 w-24 rounded-full"
+          className="h-2 w-24 rounded-[var(--cl-radius-sm,9999px)]"
           style={{ background: `linear-gradient(to right, ${heatColor(0)}, ${heatColor(1)})` }}
         />
         <span>{withUnit(COMPACT_FORMAT.format(range.max), unit)}</span>

@@ -126,7 +126,7 @@ function Counts({ counts, scale, className }: { counts: SeverityCounts; scale: S
     <span className={cn("flex shrink-0 items-center gap-2 text-xs tabular-nums text-muted-foreground", className)}>
       {SEVERITIES.filter((severity) => counts[severity] > 0).map((severity) => (
         <span key={severity} className="flex items-center gap-1" title={severityCount(severity, scale, counts[severity])}>
-          <span aria-hidden className={cn("size-1.5 rounded-full", severityFill(severity, scale))} />
+          <span aria-hidden className={cn("size-1.5 rounded-[var(--cl-radius-sm,9999px)]", severityFill(severity, scale))} />
           {formatNumber(counts[severity])}
           <span className="sr-only"> {severityLabel(severity, scale)}</span>
         </span>
@@ -172,7 +172,7 @@ function Summary({
         ref={grow}
         role="img"
         aria-label={present.map((severity) => severityCount(severity, scale, counts[severity])).join(", ")}
-        className="flex h-1.5 w-full origin-left gap-[2px] overflow-hidden rounded-full bg-muted"
+        className="flex h-1.5 w-full origin-left gap-[2px] overflow-hidden rounded-[var(--cl-radius-sm,9999px)] bg-muted"
       >
         {present.map((severity) => (
           <div key={severity} className={cn("h-full min-w-[3px]", severityFill(severity, scale))} style={{ flex: `${counts[severity]} 1 0` }} />
@@ -181,7 +181,7 @@ function Summary({
       <p className="m-0 flex flex-wrap gap-x-4 gap-y-0.5 text-xs leading-5 text-muted-foreground">
         {present.map((severity) => (
           <span key={severity} className="flex items-center gap-1.5 tabular-nums">
-            <span aria-hidden className={cn("size-2 rounded-full", severityFill(severity, scale))} />
+            <span aria-hidden className={cn("size-2 rounded-[var(--cl-radius-sm,9999px)]", severityFill(severity, scale))} />
             <span className={cn("font-medium", SEVERITY_STYLE[severity].ink)}>{formatNumber(counts[severity])}</span>
             {severityCount(severity, scale, counts[severity]).replace(/^\d+ /, "")}
           </span>
@@ -191,7 +191,7 @@ function Summary({
         <p className="m-0 flex flex-wrap gap-x-3 gap-y-0.5 text-xs leading-5 text-muted-foreground" aria-label={`By status: ${statuses.map((entry) => entry.text).join(", ")}`}>
           {statuses.map((entry) => (
             <span key={entry.status} className="flex items-center gap-1.5 tabular-nums">
-              <span aria-hidden className={cn("size-1.5 rounded-full", TONE_DOT[STATUS_STYLE[entry.status].tone])} />
+              <span aria-hidden className={cn("size-1.5 rounded-[var(--cl-radius-sm,9999px)]", TONE_DOT[STATUS_STYLE[entry.status].tone])} />
               {entry.text}
             </span>
           ))}
@@ -358,7 +358,7 @@ function LifecycleView({ finding }: { finding: Finding }) {
   return (
     <div className="flex min-w-0 flex-col gap-0.5 rounded-md bg-surface-recessed px-2.5 py-1.5">
       <span className="flex min-w-0 items-start gap-1.5 text-xs font-medium leading-5 text-foreground">
-        <span aria-hidden className={cn("mt-[7px] size-1.5 shrink-0 rounded-full", TONE_DOT[style.tone])} />
+        <span aria-hidden className={cn("mt-[7px] size-1.5 shrink-0 rounded-[var(--cl-radius-sm,9999px)]", TONE_DOT[style.tone])} />
         <span className="min-w-0 [overflow-wrap:anywhere]">{statusSentence(finding)}</span>
       </span>
       {finding.note === null ? null : (
@@ -374,7 +374,7 @@ function LifecycleView({ finding }: { finding: Finding }) {
 function StatusPill({ status }: { status: FindingStatus }) {
   const style = STATUS_STYLE[status];
   return (
-    <span className={cn("mt-0.5 inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-1.5 text-[10.5px] font-medium leading-4", TONE_PILL[style.tone])}>{style.label}</span>
+    <span className={cn("mt-0.5 inline-flex shrink-0 items-center whitespace-nowrap rounded-[var(--cl-radius-sm,9999px)] px-1.5 text-[10.5px] font-medium leading-4", TONE_PILL[style.tone])}>{style.label}</span>
   );
 }
 

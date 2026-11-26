@@ -156,7 +156,7 @@ function Backdrop({ view, size, z }: { view: View; size: Size; z: number }) {
 }
 
 // A shadow keeps the white number legible on the lighter day colours.
-const MARKER = "flex shrink-0 items-center justify-center rounded-full font-semibold tabular-nums text-white [text-shadow:0_0_2px_rgb(0_0_0/0.45)]";
+const MARKER = "flex shrink-0 items-center justify-center rounded-[var(--cl-radius-sm,9999px)] font-semibold tabular-nums text-white [text-shadow:0_0_2px_rgb(0_0_0/0.45)]";
 const CONTROL =
   "flex size-8 cursor-pointer items-center justify-center bg-background text-foreground transition-colors hover:bg-surface-recessed focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring";
 const TOUR_BUTTON =
@@ -700,7 +700,7 @@ export function MapView({ props }: { props: Props }) {
                     {groups.map((group, at) =>
                       group.label === null ? null : (
                         <li key={at} className="flex items-center gap-1.5">
-                          <span aria-hidden className="size-2 rounded-full" style={{ background: dayColor(at) }} />
+                          <span aria-hidden className="size-2 rounded-[var(--cl-radius-sm,9999px)]" style={{ background: dayColor(at) }} />
                           {group.label}
                         </li>
                       ),
@@ -719,7 +719,7 @@ export function MapView({ props }: { props: Props }) {
             <section key={at} aria-label={group.label ?? undefined} className="flex min-w-0 flex-col gap-0.5">
               {group.label === null ? null : (
                 <h4 className="m-0 flex items-center gap-1.5 px-2 pt-0.5 text-[11px] font-medium uppercase leading-4 tracking-wide text-muted-foreground">
-                  <span aria-hidden className="size-2 rounded-full" style={{ background: dayColor(at) }} />
+                  <span aria-hidden className="size-2 rounded-[var(--cl-radius-sm,9999px)]" style={{ background: dayColor(at) }} />
                   {group.label}
                 </h4>
               )}

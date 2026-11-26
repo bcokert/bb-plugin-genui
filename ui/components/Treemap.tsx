@@ -221,7 +221,7 @@ function TileView({
       }}
       title={`${node.name} · ${size}${zoomable ? " · click to zoom in" : ""}`}
       className={cn(
-        "absolute overflow-hidden rounded-[3px] transition-[filter] duration-150 hover:brightness-[0.96] dark:hover:brightness-[1.12]",
+        "absolute overflow-hidden rounded-[var(--cl-radius-sm,3px)] transition-[filter] duration-150 hover:brightness-[0.96] dark:hover:brightness-[1.12]",
         zoomable || folded === 0 ? "cursor-pointer" : "cursor-default",
         picked && "ring-2 ring-inset ring-foreground/70",
       )}
@@ -265,7 +265,7 @@ function ListView({ node, unit, onZoom }: { node: TreeNode; unit: string | null;
           return (
             <li key={child.path} className="flex min-w-0 flex-col gap-0.5 border-b border-border/50 py-1.5 last:border-b-0">
               <div className="flex min-w-0 items-center gap-2">
-                <span aria-hidden className="size-2 shrink-0 rounded-[2px]" style={{ background: tint(index, 70) }} />
+                <span aria-hidden className="size-2 shrink-0 rounded-[var(--cl-radius-sm,2px)]" style={{ background: tint(index, 70) }} />
                 {child.children.length > 0 ? (
                   <button
                     type="button"
@@ -284,8 +284,8 @@ function ListView({ node, unit, onZoom }: { node: TreeNode; unit: string | null;
                 <span className="shrink-0 text-xs tabular-nums text-foreground">{amount}</span>
                 <span className="w-11 shrink-0 text-right text-xs tabular-nums text-muted-foreground">{share}</span>
               </div>
-              <div aria-hidden className="ml-4 h-1 overflow-hidden rounded-full bg-muted">
-                <div className="h-full rounded-full" style={{ width: `${largest > 0 ? (child.value / largest) * 100 : 0}%`, background: tint(index, 70) }} />
+              <div aria-hidden className="ml-4 h-1 overflow-hidden rounded-[var(--cl-radius-sm,9999px)] bg-muted">
+                <div className="h-full rounded-[var(--cl-radius-sm,9999px)]" style={{ width: `${largest > 0 ? (child.value / largest) * 100 : 0}%`, background: tint(index, 70) }} />
               </div>
             </li>
           );

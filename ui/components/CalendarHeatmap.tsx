@@ -193,7 +193,7 @@ export function CalendarHeatmap({ props }: { props: Props }) {
       <div aria-hidden className="flex items-center justify-end gap-1 text-[10.5px] text-muted-foreground">
         <span className="mr-1">Less</span>
         {Array.from({ length: LEVELS + 1 }, (_, level) => (
-          <span key={level} className="size-2.5 rounded-[2px]" style={{ background: shade(level) }} />
+          <span key={level} className="size-2.5 rounded-[var(--cl-radius-sm,2px)]" style={{ background: shade(level) }} />
         ))}
         <span className="ml-1">More</span>
       </div>

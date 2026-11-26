@@ -153,7 +153,7 @@ function Line({
       >
         {line.number}
       </span>
-      <span aria-hidden className={cn("w-[3px] shrink-0 rounded-full", line.level === null ? "bg-transparent" : LEVEL_BAR[line.level], line.continued && "opacity-40")} />
+      <span aria-hidden className={cn("w-[3px] shrink-0 rounded-[var(--cl-radius-sm,9999px)]", line.level === null ? "bg-transparent" : LEVEL_BAR[line.level], line.continued && "opacity-40")} />
       <span className={cn("min-w-0 flex-1 pl-2 pr-3", wrap ? "whitespace-pre-wrap [overflow-wrap:anywhere]" : "whitespace-pre")}>
         {line.level === null || line.continued ? null : <span className="sr-only">{LEVEL_LABEL[line.level]}: </span>}
         {runs.length === 0
@@ -162,9 +162,9 @@ function Line({
               const style = cn(
                 run.color !== null && ANSI_CLASS[run.color],
                 run.bold && "font-semibold",
-                run.inverse && "rounded-[2px] bg-[color-mix(in_oklch,currentColor_18%,transparent)]",
+                run.inverse && "rounded-[var(--cl-radius-sm,2px)] bg-[color-mix(in_oklch,currentColor_18%,transparent)]",
                 run.quiet && "text-muted-foreground",
-                run.match && "rounded-[2px] bg-warning/40 text-foreground",
+                run.match && "rounded-[var(--cl-radius-sm,2px)] bg-warning/40 text-foreground",
               );
               const content = run.link === null ? run.text : <LinkText link={run.link} text={run.text} root={root} />;
               return style === "" ? (
@@ -181,7 +181,7 @@ function Line({
             onClick={() => onUnfold(row.index)}
             title={`Repeated ${formatNumber(row.count)} times; show each`}
             aria-label={`Repeated ${formatNumber(row.count)} times; show each`}
-            className={cn("ml-2 inline-flex cursor-pointer rounded-full bg-muted px-1.5 align-baseline font-sans text-[10.5px] font-medium leading-4 text-muted-foreground hover:text-foreground", FOCUS_RING)}
+            className={cn("ml-2 inline-flex cursor-pointer rounded-[var(--cl-radius-sm,9999px)] bg-muted px-1.5 align-baseline font-sans text-[10.5px] font-medium leading-4 text-muted-foreground hover:text-foreground", FOCUS_RING)}
           >
             × {formatNumber(row.count)}
           </button>
@@ -236,7 +236,7 @@ function Header({ command, exit, output }: { command: string | null; exit: numbe
         {exit === null ? null : (
           <span
             className={cn(
-              "mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-full px-2 text-xs font-medium leading-5 tabular-nums",
+              "mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-[var(--cl-radius-sm,9999px)] px-2 text-xs font-medium leading-5 tabular-nums",
               exit === 0 ? "bg-success/10 text-success" : "bg-destructive/10 text-destructive",
             )}
           >
@@ -265,12 +265,12 @@ function LevelChips({ output, selected, onToggle }: { output: LogOutput; selecte
             aria-label={`${LEVEL_LABEL[level]}, ${formatNumber(output.counts[level])}`}
             onClick={() => onToggle(level)}
             className={cn(
-              "inline-flex h-6 cursor-pointer items-center gap-1.5 rounded-full border px-2 text-xs leading-none transition-colors duration-150",
+              "inline-flex h-6 cursor-pointer items-center gap-1.5 rounded-[var(--cl-radius-sm,9999px)] border px-2 text-xs leading-none transition-colors duration-150",
               FOCUS_RING,
               on ? "border-foreground/30 bg-muted font-medium text-foreground" : "border-border text-muted-foreground hover:text-foreground",
             )}
           >
-            <span aria-hidden className={cn("size-1.5 rounded-full", LEVEL_BAR[level])} />
+            <span aria-hidden className={cn("size-1.5 rounded-[var(--cl-radius-sm,9999px)]", LEVEL_BAR[level])} />
             {LEVEL_LABEL[level]}
             <span className="tabular-nums text-muted-foreground">{formatNumber(output.counts[level])}</span>
           </button>

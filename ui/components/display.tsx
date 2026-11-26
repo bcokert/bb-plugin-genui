@@ -64,7 +64,7 @@ export function Badge({ props }: { props: Props }) {
       <span className="flex min-w-0 items-start gap-2 leading-5 text-foreground">
         <span
           aria-hidden
-          className={cn("mt-[7px] size-1.5 shrink-0 rounded-full", TONE_DOT[toneName])}
+          className={cn("mt-[7px] size-1.5 shrink-0 rounded-[var(--cl-radius-sm,9999px)]", TONE_DOT[toneName])}
         />
         {/* Short statuses ("1-2 days", "+50%") never break mid-value. */}
         <span className={cn("min-w-0", label.length <= 16 && "whitespace-nowrap")}>{label}</span>
@@ -74,7 +74,7 @@ export function Badge({ props }: { props: Props }) {
   return (
     <span
       className={cn(
-        "inline-block w-fit max-w-full self-start rounded-full px-2 py-0.5 text-[11px] font-medium leading-4 [overflow-wrap:anywhere]",
+        "inline-block w-fit max-w-full self-start rounded-[var(--cl-radius-sm,9999px)] px-2 py-0.5 text-[11px] font-medium leading-4 [overflow-wrap:anywhere]",
         TONE_PILL[toneName],
       )}
     >
@@ -143,12 +143,12 @@ export function Progress({ props }: { props: Props }) {
         aria-valuemin={0}
         aria-valuemax={max}
         aria-valuenow={value}
-        className="h-1.5 w-full overflow-hidden rounded-full bg-muted"
+        className="h-1.5 w-full overflow-hidden rounded-[var(--cl-radius-sm,9999px)] bg-muted"
       >
         <div
           ref={fill}
           className={cn(
-            "h-full origin-left rounded-full transition-[width] duration-500 motion-reduce:transition-none",
+            "h-full origin-left rounded-[var(--cl-radius-sm,9999px)] transition-[width] duration-500 motion-reduce:transition-none",
             toneName === "neutral" ? "bg-[var(--color-timeline-accent,var(--primary))]" : TONE_DOT[toneName],
           )}
           style={{ width: `${ratio * 100}%`, transitionTimingFunction: EASE_OUT_EXPO }}
@@ -202,7 +202,7 @@ function Step({
       <div className="flex flex-col items-center">
         <span
           className={cn(
-            "flex size-5 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold tabular-nums",
+            "flex size-5 shrink-0 items-center justify-center rounded-[var(--cl-radius-sm,9999px)] text-[11px] font-semibold tabular-nums",
             STEP_MARKER[status],
           )}
         >

@@ -235,13 +235,13 @@ export function Radio({ props }: { props: Props }) {
               <span
                 aria-hidden
                 className={cn(
-                  "mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border transition-colors duration-150",
+                  "mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-[var(--cl-radius-sm,9999px)] border transition-colors duration-150",
                   checked ? "border-transparent bg-primary" : "border-border bg-background",
                 )}
               >
                 <span
                   className={cn(
-                    "size-1.5 rounded-full bg-primary-foreground transition-transform duration-150 motion-reduce:transition-none",
+                    "size-1.5 rounded-[var(--cl-radius-sm,9999px)] bg-primary-foreground transition-transform duration-150 motion-reduce:transition-none",
                     checked ? "scale-100" : "scale-0",
                   )}
                 />

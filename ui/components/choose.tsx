@@ -94,7 +94,7 @@ function SelectionMark({ checked, multiple, onImage }: { checked: boolean; multi
       aria-hidden
       className={cn(
         "flex size-[18px] shrink-0 items-center justify-center border transition-colors duration-150 motion-reduce:transition-none",
-        multiple ? "rounded-[5px]" : "rounded-full",
+        multiple ? "rounded-[var(--cl-radius-lg,5px)]" : "rounded-[var(--cl-radius-sm,9999px)]",
         checked ? "border-transparent bg-primary text-primary-foreground" : "border-border bg-background",
         onImage && "absolute right-2 top-2 shadow-[0_1px_3px_rgb(0_0_0/0.25)]",
         onImage && !checked && "border-white/80 bg-black/20 backdrop-blur-sm",
@@ -103,7 +103,7 @@ function SelectionMark({ checked, multiple, onImage }: { checked: boolean; multi
       {!checked ? null : multiple ? (
         <CheckMark className="size-3" />
       ) : (
-        <span className="size-1.5 rounded-full bg-primary-foreground" />
+        <span className="size-1.5 rounded-[var(--cl-radius-sm,9999px)] bg-primary-foreground" />
       )}
     </span>
   );
@@ -351,7 +351,7 @@ function SwatchChip({
         style={{ backgroundColor: value }}
       >
         {checked ? (
-          <span className="flex size-5 items-center justify-center rounded-full bg-background text-foreground shadow-[0_1px_3px_rgb(0_0_0/0.25)]">
+          <span className="flex size-5 items-center justify-center rounded-[var(--cl-radius-sm,9999px)] bg-background text-foreground shadow-[0_1px_3px_rgb(0_0_0/0.25)]">
             <CheckMark className="size-3" />
           </span>
         ) : null}
@@ -595,7 +595,7 @@ function CarouselArrow({ side, hidden, onClick }: { side: "previous" | "next"; h
       aria-hidden={hidden}
       onClick={onClick}
       className={cn(
-        "absolute top-1/2 hidden size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-border bg-background text-foreground shadow-[0_2px_8px_rgb(0_0_0/0.12)] transition-opacity duration-150 hover:bg-surface-recessed motion-reduce:transition-none [@media(hover:hover)]:flex",
+        "absolute top-1/2 hidden size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-[var(--cl-radius-lg,9999px)] border border-border bg-background text-foreground shadow-[0_2px_8px_rgb(0_0_0/0.12)] transition-opacity duration-150 hover:bg-surface-recessed motion-reduce:transition-none [@media(hover:hover)]:flex",
         side === "previous" ? "left-1" : "right-1",
         hidden
           ? "pointer-events-none opacity-0"

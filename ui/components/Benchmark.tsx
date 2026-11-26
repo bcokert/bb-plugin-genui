@@ -124,7 +124,7 @@ function Comparisons({ report }: { report: CompareReport }) {
       {shared === "" ? null : <p className="m-0 text-xs leading-5 text-muted-foreground">Same conditions for every row: {shared}</p>}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs leading-5 text-muted-foreground" aria-hidden>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-1.5 w-3 rounded-full bg-muted-foreground/30" />
+          <span className="h-1.5 w-3 rounded-[var(--cl-radius-sm,9999px)] bg-muted-foreground/30" />
           Before
         </span>
         <span className="inline-flex items-center gap-1.5">
@@ -137,7 +137,7 @@ function Comparisons({ report }: { report: CompareReport }) {
         </span>
         {report.incomparable > 0 ? (
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-1.5 w-3 rounded-full" style={INCOMPARABLE_FILL} />
+            <span className="h-1.5 w-3 rounded-[var(--cl-radius-sm,9999px)]" style={INCOMPARABLE_FILL} />
             Not comparable
           </span>
         ) : null}
@@ -197,7 +197,7 @@ function ComparisonRow({ row, max, words, shared }: { row: Comparison; max: numb
         {repeatNote === null ? null : <span className="block text-[10.5px] leading-4">{repeatNote}</span>}
       </span>
       <span aria-hidden className="col-start-2 row-start-1 flex flex-col items-end @lg:col-start-4">
-        <span className={cn("whitespace-nowrap rounded-full px-1.5 text-[11px] font-medium leading-[18px] tabular-nums", TONE_PILL[tone])} title={verdictWord}>
+        <span className={cn("whitespace-nowrap rounded-[var(--cl-radius-sm,9999px)] px-1.5 text-[11px] font-medium leading-[18px] tabular-nums", TONE_PILL[tone])} title={verdictWord}>
           {row.comparable ? change : "not comparable"}
         </span>
         <span className={cn("whitespace-nowrap text-[10.5px] leading-4 tabular-nums", row.comparable ? TONE_TEXT[tone] || "text-muted-foreground" : "text-muted-foreground")}>
@@ -248,8 +248,8 @@ function Conditions({ comparability, shared }: { comparability: Comparability; s
 function Bar({ width, className, style }: { width: string; className: string; style?: CSSProperties }) {
   const grow = useEntrance<HTMLDivElement>(GROW_X);
   return (
-    <div className="h-1.5 w-full overflow-hidden rounded-full">
-      <div ref={grow} className={cn("h-full min-w-[2px] origin-left rounded-full", className)} style={{ width, ...style }} />
+    <div className="h-1.5 w-full overflow-hidden rounded-[var(--cl-radius-sm,9999px)]">
+      <div ref={grow} className={cn("h-full min-w-[2px] origin-left rounded-[var(--cl-radius-sm,9999px)]", className)} style={{ width, ...style }} />
     </div>
   );
 }
@@ -630,7 +630,7 @@ function RunRecordRow({
             {run.name}
           </span>
           {measured ? null : (
-            <span className={cn("shrink-0 rounded-full px-1.5 text-[11px] font-medium leading-[18px]", TONE_PILL[tone])}>{runStatusWord(run)}</span>
+            <span className={cn("shrink-0 rounded-[var(--cl-radius-sm,9999px)] px-1.5 text-[11px] font-medium leading-[18px]", TONE_PILL[tone])}>{runStatusWord(run)}</span>
           )}
         </span>
         {recorded.length === 0 ? null : (

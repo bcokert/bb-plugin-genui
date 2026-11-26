@@ -98,9 +98,9 @@ function DealtStep({ step, from }: { step: WalkthroughStep; from: number }) {
 function Progress({ at, count }: { at: number; count: number }) {
   if (count > MAX_SEGMENTS) {
     return (
-      <div aria-hidden className="h-1 w-full overflow-hidden rounded-full bg-muted">
+      <div aria-hidden className="h-1 w-full overflow-hidden rounded-[var(--cl-radius-sm,9999px)] bg-muted">
         <div
-          className="h-full rounded-full transition-[width] duration-300 motion-reduce:transition-none"
+          className="h-full rounded-[var(--cl-radius-sm,9999px)] transition-[width] duration-300 motion-reduce:transition-none"
           style={{ width: `${((at + 1) / count) * 100}%`, background: ACCENT }}
         />
       </div>
@@ -112,7 +112,7 @@ function Progress({ at, count }: { at: number; count: number }) {
         <span
           key={index}
           className={cn(
-            "h-1 flex-1 rounded-full transition-colors duration-300 motion-reduce:transition-none",
+            "h-1 flex-1 rounded-[var(--cl-radius-sm,9999px)] transition-colors duration-300 motion-reduce:transition-none",
             index > at && "bg-muted",
           )}
           style={index <= at ? { background: ACCENT } : undefined}
@@ -131,7 +131,7 @@ function AllSteps({ steps }: { steps: readonly WalkthroughStep[] }) {
           <div aria-hidden className="flex flex-col items-center">
             <span
               className={cn(
-                "flex size-5 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold tabular-nums",
+                "flex size-5 shrink-0 items-center justify-center rounded-[var(--cl-radius-sm,9999px)] text-[11px] font-semibold tabular-nums",
                 TONE_PILL.info,
               )}
             >
@@ -311,7 +311,7 @@ function ListItem({ row, leading, choice }: { row: ListRow; leading: Leading; ch
               <HostIcon name={icon} aria-hidden className={cn("size-4", TONE_TEXT[toneName] || "text-muted-foreground")} />
             </span>
           ) : row.tone !== null ? (
-            <span className={cn("size-2 rounded-full", TONE_DOT[row.tone])} />
+            <span className={cn("size-2 rounded-[var(--cl-radius-sm,9999px)]", TONE_DOT[row.tone])} />
           ) : null}
         </span>
       )}
@@ -494,7 +494,7 @@ function DayCell({
       <span
         aria-hidden
         className={cn(
-          "flex size-7 shrink-0 items-center justify-center rounded-full text-[13px] tabular-nums transition-colors duration-150 @lg:size-6 @lg:text-xs",
+          "flex size-7 shrink-0 items-center justify-center rounded-[var(--cl-radius-sm,9999px)] text-[13px] tabular-nums transition-colors duration-150 @lg:size-6 @lg:text-xs",
           selected
             ? "bg-foreground font-semibold text-background"
             : today
@@ -515,7 +515,7 @@ function DayCell({
       {events.length === 0 ? null : (
         <span aria-hidden className="flex gap-0.5 @lg:hidden">
           {events.slice(0, DOTS_PER_DAY).map((event, index) => (
-            <span key={index} className={cn("size-1 rounded-full", TONE_DOT[event.tone])} />
+            <span key={index} className={cn("size-1 rounded-[var(--cl-radius-sm,9999px)]", TONE_DOT[event.tone])} />
           ))}
         </span>
       )}
@@ -547,7 +547,7 @@ function DayEvents({ date, events, heading }: { date: Day; events: readonly Cale
         <ul className="m-0 flex min-w-0 list-none flex-col gap-1 p-0" aria-label={`Events on ${heading}`}>
           {events.map((event, index) => (
             <li key={`${dayKey(date)}:${index}`} className="flex min-w-0 items-start gap-2.5 text-sm leading-5 text-foreground">
-              <span aria-hidden className={cn("mt-[7px] size-1.5 shrink-0 rounded-full", TONE_DOT[event.tone])} />
+              <span aria-hidden className={cn("mt-[7px] size-1.5 shrink-0 rounded-[var(--cl-radius-sm,9999px)]", TONE_DOT[event.tone])} />
               <span className="min-w-0 [overflow-wrap:anywhere]">{event.title || "Untitled event"}</span>
             </li>
           ))}

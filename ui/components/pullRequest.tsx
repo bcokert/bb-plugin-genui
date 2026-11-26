@@ -96,7 +96,7 @@ function PullRequestPanel({ threadId }: { threadId: string }) {
               <span className="font-medium text-foreground">Pull request</span>
             </span>
             {pr === null ? null : (
-              <span className={cn("rounded-full px-2 py-px text-[11px] font-medium leading-4", TONE_PILL[STATE_TONE[pr.state]])}>
+              <span className={cn("rounded-[var(--cl-radius-sm,9999px)] px-2 py-px text-[11px] font-medium leading-4", TONE_PILL[STATE_TONE[pr.state]])}>
                 {PR_STATE_LABEL[pr.state]}
               </span>
             )}
@@ -234,7 +234,7 @@ function Fact({ label, tone, value, detail, pulse = false }: { label: string; to
     <div className="flex min-w-0 flex-col gap-0.5">
       <dt className="text-[11px] leading-4 text-muted-foreground">{label}</dt>
       <dd className="m-0 flex min-w-0 items-center gap-1.5 leading-5 text-foreground">
-        <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full", TONE_DOT[tone], pulse && "animate-pulse motion-reduce:animate-none")} />
+        <span aria-hidden className={cn("size-1.5 shrink-0 rounded-[var(--cl-radius-sm,9999px)]", TONE_DOT[tone], pulse && "animate-pulse motion-reduce:animate-none")} />
         <span className="min-w-0 truncate font-medium">{value}</span>
         {detail === "" ? null : <span className="min-w-0 truncate text-muted-foreground">{detail}</span>}
       </dd>

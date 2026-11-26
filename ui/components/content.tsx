@@ -139,7 +139,7 @@ function TimelineItem({ entry, last, timed }: { entry: TimelineEntry; last: bool
         </span>
       ) : null}
       <div aria-hidden className="flex flex-col items-center">
-        <span className={cn("mt-1.5 size-2 shrink-0 rounded-full", TONE_DOT[entry.tone])} />
+        <span className={cn("mt-1.5 size-2 shrink-0 rounded-[var(--cl-radius-sm,9999px)]", TONE_DOT[entry.tone])} />
         {last ? null : <span className="mt-1.5 w-px flex-1 bg-border" />}
       </div>
       <div className={cn("flex min-w-0 flex-col gap-0.5", !last && "pb-4")}>

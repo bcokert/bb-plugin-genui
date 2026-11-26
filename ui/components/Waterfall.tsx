@@ -134,7 +134,7 @@ function WaterfallView({ data }: { data: WaterfallData }) {
         <div aria-hidden className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] leading-4 text-muted-foreground">
           {phasesUsed.map((name) => (
             <span key={name} className="inline-flex items-center gap-1.5">
-              <span className="size-2 rounded-[2px]" style={{ background: PHASE_COLOR[name] }} />
+              <span className="size-2 rounded-[var(--cl-radius-sm,2px)]" style={{ background: PHASE_COLOR[name] }} />
               {PHASE_LABEL[name]}
             </span>
           ))}
@@ -346,7 +346,7 @@ function Bar({ span, left, width }: { span: Span; left: number; width: number })
     <div
       ref={grow}
       // Centred by margin, not translate: the grow-in animation owns `transform`.
-      className={cn("absolute top-1/2 min-w-[2px] origin-left overflow-hidden rounded-[3px]", span.track ? "-mt-[3px] h-1.5" : "-mt-[5px] h-2.5")}
+      className={cn("absolute top-1/2 min-w-[2px] origin-left overflow-hidden rounded-[var(--cl-radius-sm,3px)]", span.track ? "-mt-[3px] h-1.5" : "-mt-[5px] h-2.5")}
       style={{ left: `${left}%`, width: `${width}%`, background: span.phases.length > 0 && !span.failed ? "color-mix(in oklab, var(--muted-foreground) 18%, var(--background))" : color }}
     >
       {span.failed
@@ -419,7 +419,7 @@ function Detail({ data, span }: { data: WaterfallData; span: Span }) {
         <dl className="m-0 grid grid-cols-[repeat(auto-fill,minmax(9rem,1fr))] gap-x-4 gap-y-0.5">
           {span.phases.map((phase) => (
             <div key={phase.name} className="flex min-w-0 items-center gap-1.5">
-              <span aria-hidden className="size-2 shrink-0 rounded-[2px]" style={{ background: PHASE_COLOR[phase.name] }} />
+              <span aria-hidden className="size-2 shrink-0 rounded-[var(--cl-radius-sm,2px)]" style={{ background: PHASE_COLOR[phase.name] }} />
               <dt className="text-muted-foreground">{PHASE_LABEL[phase.name]}</dt>
               <dd className="m-0 tabular-nums text-foreground">{formatMs(phase.duration)}</dd>
             </div>

@@ -61,7 +61,7 @@ const RISK_LABEL: Record<Risk, string> = { low: "Low risk", medium: "Medium risk
 
 function Pill({ tone, children }: { tone: Tone; children: ReactNode }) {
   return (
-    <span className={cn("inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-1.5 py-px text-[11px] font-medium leading-4", TONE_PILL[tone])}>
+    <span className={cn("inline-flex shrink-0 items-center whitespace-nowrap rounded-[var(--cl-radius-sm,9999px)] px-1.5 py-px text-[11px] font-medium leading-4", TONE_PILL[tone])}>
       {children}
     </span>
   );
@@ -635,9 +635,9 @@ export function Decision({ props }: { props: Props }) {
                     {entry.index === leader && !tiedLead ? <Pill tone="info">Leads</Pill> : null}
                     <span className="text-[15px] font-semibold tabular-nums text-foreground">{formatNumber(entry.total)}</span>
                   </div>
-                  <div aria-hidden className="h-1 overflow-hidden rounded-full bg-muted">
+                  <div aria-hidden className="h-1 overflow-hidden rounded-[var(--cl-radius-sm,9999px)] bg-muted">
                     <div
-                      className="h-full rounded-full bg-[var(--color-timeline-accent,var(--primary))] transition-[width] duration-300 motion-reduce:transition-none"
+                      className="h-full rounded-[var(--cl-radius-sm,9999px)] bg-[var(--color-timeline-accent,var(--primary))] transition-[width] duration-300 motion-reduce:transition-none"
                       style={{ width: `${(entry.total / model.scale) * 100}%` }}
                     />
                   </div>
@@ -725,15 +725,15 @@ function RangeBar({ estimate, max }: { estimate: TaskEstimate; max: number }) {
     <div aria-hidden className="relative h-4">
       <div className="absolute inset-x-0 top-1/2 h-px bg-border/70" />
       <div
-        className="absolute top-1 h-2 rounded-full bg-[color-mix(in_oklch,var(--color-timeline-accent,var(--primary))_28%,transparent)] transition-[left,width] duration-300 motion-reduce:transition-none"
+        className="absolute top-1 h-2 rounded-[var(--cl-radius-sm,9999px)] bg-[color-mix(in_oklch,var(--color-timeline-accent,var(--primary))_28%,transparent)] transition-[left,width] duration-300 motion-reduce:transition-none"
         style={{ left: at(low), width: `max(4px, ${((high - low) / max) * 100}%)` }}
       />
       <div
-        className="absolute top-0 h-4 w-0.5 -translate-x-1/2 rounded-full bg-[var(--color-timeline-accent,var(--primary))] transition-[left] duration-300 motion-reduce:transition-none"
+        className="absolute top-0 h-4 w-0.5 -translate-x-1/2 rounded-[var(--cl-radius-sm,9999px)] bg-[var(--color-timeline-accent,var(--primary))] transition-[left] duration-300 motion-reduce:transition-none"
         style={{ left: at(estimate.likely) }}
       />
       <div
-        className="absolute top-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-background bg-foreground transition-[left] duration-300 motion-reduce:transition-none"
+        className="absolute top-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-[var(--cl-radius-sm,9999px)] border border-background bg-foreground transition-[left] duration-300 motion-reduce:transition-none"
         style={{ left: at(estimate.mean) }}
       />
     </div>
@@ -812,11 +812,11 @@ function TotalRange({ low, high, marks, unit }: { low: number; high: number; mar
   const at = (value: number) => (span > 0 ? ((value - low) / span) * 100 : 50);
   return (
     <div className="flex min-w-0 flex-col gap-1">
-      <div aria-hidden className="relative mx-1 mt-4 h-2.5 rounded-full bg-[color-mix(in_oklch,var(--color-timeline-accent,var(--primary))_18%,transparent)]">
+      <div aria-hidden className="relative mx-1 mt-4 h-2.5 rounded-[var(--cl-radius-sm,9999px)] bg-[color-mix(in_oklch,var(--color-timeline-accent,var(--primary))_18%,transparent)]">
         {marks.map((mark) => (
           <span
             key={mark.label}
-            className="absolute -top-0.5 h-3.5 w-0.5 -translate-x-1/2 rounded-full bg-[var(--color-timeline-accent,var(--primary))] transition-[left] duration-300 motion-reduce:transition-none"
+            className="absolute -top-0.5 h-3.5 w-0.5 -translate-x-1/2 rounded-[var(--cl-radius-sm,9999px)] bg-[var(--color-timeline-accent,var(--primary))] transition-[left] duration-300 motion-reduce:transition-none"
             style={{ left: `${at(mark.value)}%` }}
           />
         ))}
@@ -969,11 +969,11 @@ export function Estimate({ props }: { props: Props }) {
         {shown.length < estimates.length ? <ShowAll count={estimates.length} noun="tasks" onClick={() => setShowAll(true)} /> : null}
         <p className="m-0 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border/60 px-3 py-2 text-[11px] leading-4 text-muted-foreground">
           <span className="inline-flex items-center gap-1">
-            <span aria-hidden className="inline-block h-3 w-0.5 rounded-full bg-[var(--color-timeline-accent,var(--primary))]" />
+            <span aria-hidden className="inline-block h-3 w-0.5 rounded-[var(--cl-radius-sm,9999px)] bg-[var(--color-timeline-accent,var(--primary))]" />
             likely
           </span>
           <span className="inline-flex items-center gap-1">
-            <span aria-hidden className="inline-block size-1.5 rounded-full bg-foreground" />
+            <span aria-hidden className="inline-block size-1.5 rounded-[var(--cl-radius-sm,9999px)] bg-foreground" />
             PERT mean (low + 4 × likely + high) / 6
           </span>
           <span>Totals assume independent tasks (normal approximation).</span>

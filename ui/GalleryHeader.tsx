@@ -445,7 +445,7 @@ function ChipRow({ label, chips, activeKey }: { label: string | null; chips: rea
           aria-current={chip.active ? (label === null ? "location" : "page") : undefined}
           onClick={chip.onClick}
           className={cn(
-            "h-7 shrink-0 cursor-pointer rounded-full px-3 text-xs transition-colors duration-150 [@media(pointer:coarse)]:h-9",
+            "h-7 shrink-0 cursor-pointer rounded-[var(--cl-radius-lg,9999px)] px-3 text-xs transition-colors duration-150 [@media(pointer:coarse)]:h-9",
             FOCUS,
             chip.active
               ? "bg-foreground text-background"

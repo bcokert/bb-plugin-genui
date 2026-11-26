@@ -52,7 +52,7 @@ const MONO_KEYS: Readonly<Record<string, true>> = { branch: true, sha: true, bui
 
 /** Done (a check), failed (a cross), done but carrying a wrong fact (an alert), running (an arc), the rest rings. */
 function StageMark({ stage, wrong }: { stage: Stage; wrong: boolean }) {
-  const base = "relative size-[18px] shrink-0 rounded-full bg-background";
+  const base = "relative size-[18px] shrink-0 rounded-[var(--cl-radius-sm,9999px)] bg-background";
   if (stage.status === "failed") return <Icon name="CircleX" aria-hidden className={cn(base, "text-destructive")} />;
   if (wrong) return <Icon name="AlertCircle" aria-hidden className={cn(base, "text-destructive")} />;
   if (stage.status === "done") return <Icon name="CircleCheck" aria-hidden className={cn(base, "text-success")} />;
@@ -211,7 +211,7 @@ function StageItem({
           )}
         </button>
         {stage.last ? (
-          <span className="w-fit rounded-full bg-surface-recessed px-1.5 text-[10.5px] font-medium leading-4 text-muted-foreground">Last receipt</span>
+          <span className="w-fit rounded-[var(--cl-radius-sm,9999px)] bg-surface-recessed px-1.5 text-[10.5px] font-medium leading-4 text-muted-foreground">Last receipt</span>
         ) : null}
         {shown.length === 0 ? null : (
           <div className="flex min-w-0 flex-wrap items-start gap-1">
@@ -430,7 +430,7 @@ function Header({ chain }: { chain: Chain }) {
         <ul className="m-0 flex min-w-0 list-none flex-col gap-0.5 p-0 pl-6">
           {verdict.lines.map((line, index) => (
             <li key={index} className={cn("flex min-w-0 items-start gap-2 text-xs leading-5", line.tone === "bad" ? "text-destructive" : "text-muted-foreground")}>
-              <span aria-hidden className={cn("mt-[7px] size-1.5 shrink-0 rounded-full", TONE_DOT[line.tone])} />
+              <span aria-hidden className={cn("mt-[7px] size-1.5 shrink-0 rounded-[var(--cl-radius-sm,9999px)]", TONE_DOT[line.tone])} />
               <span className="min-w-0 [overflow-wrap:anywhere]">{line.text}</span>
             </li>
           ))}
@@ -461,7 +461,7 @@ function Header({ chain }: { chain: Chain }) {
                   ) : fact.confirmed ? (
                     <Icon name="Check" aria-hidden className="size-3 shrink-0 text-success" />
                   ) : (
-                    <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full", TONE_DOT.warn)} />
+                    <span aria-hidden className={cn("size-1.5 shrink-0 rounded-[var(--cl-radius-sm,9999px)]", TONE_DOT.warn)} />
                   )}
                 </span>
               );

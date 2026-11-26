@@ -527,7 +527,7 @@ function Summary({ analysis, span }: { analysis: Analysis; span: number }) {
 function Swatch({ kind }: { kind: ErrorKind }) {
   const style: CSSProperties =
     kind === "del" ? MISSING_STYLE : kind === "speaker" ? { outline: SPEAKER_OUTLINE, outlineOffset: -1 } : ERROR_STYLE[kind];
-  return <span aria-hidden className="inline-block h-3 w-4 shrink-0 rounded-[3px]" style={style} />;
+  return <span aria-hidden className="inline-block h-3 w-4 shrink-0 rounded-[var(--cl-radius-sm,3px)]" style={style} />;
 }
 
 function Legend({ analysis }: { analysis: Analysis }) {
@@ -554,7 +554,7 @@ function Legend({ analysis }: { analysis: Analysis }) {
       ))}
       {[...colors.entries()].map(([speaker, color]) => (
         <span key={speaker} className="inline-flex min-w-0 items-center gap-1.5">
-          <span className="h-[3px] w-4 shrink-0 rounded-full" style={{ background: color }} />
+          <span className="h-[3px] w-4 shrink-0 rounded-[var(--cl-radius-sm,9999px)]" style={{ background: color }} />
           <span className="max-w-[10rem] truncate">{speaker}</span>
         </span>
       ))}
@@ -610,7 +610,7 @@ function Controls({
             disabled={source.status !== "ready"}
             aria-label={player.playing ? "Pause recording" : "Play recording"}
             className={cn(
-              "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-foreground text-background transition-opacity duration-150 hover:opacity-85 disabled:cursor-default disabled:opacity-35",
+              "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[var(--cl-radius-lg,9999px)] bg-foreground text-background transition-opacity duration-150 hover:opacity-85 disabled:cursor-default disabled:opacity-35",
               FOCUS_RING,
             )}
           >
@@ -1101,7 +1101,7 @@ const LaneRow = memo(function LaneRow({
                 style={{ left: turn.start * pps + LANE_PAD_PX, width: Math.max(3, (turn.end - turn.start) * pps - 2) }}
               >
                 <span
-                  className="h-[3px] w-full shrink-0 rounded-full"
+                  className="h-[3px] w-full shrink-0 rounded-[var(--cl-radius-sm,9999px)]"
                   style={{
                     background: turn.wrong ? `repeating-linear-gradient(135deg, ${turn.color} 0 3px, transparent 3px 5px)` : turn.color,
                     opacity: turn.wrong ? 1 : 0.7,
@@ -1303,7 +1303,7 @@ function AlignedText({
                 return (
                   <span
                     key={slot}
-                    className={cn("whitespace-nowrap rounded-[3px] px-[3px] text-[12.5px] leading-5", missing ? "text-destructive/80 line-through decoration-destructive/60" : "text-transparent")}
+                    className={cn("whitespace-nowrap rounded-[var(--cl-radius-sm,3px)] px-[3px] text-[12.5px] leading-5", missing ? "text-destructive/80 line-through decoration-destructive/60" : "text-transparent")}
                     style={missing ? MISSING_STYLE : undefined}
                     aria-label={missing ? `${track.name} is missing ${analysis.reference.words[column.ref!].text}` : undefined}
                   >
@@ -1351,7 +1351,7 @@ function AlignedText({
 }
 
 function TextWord({ text, style, active, onPress }: { text: string | null; style: CSSProperties | null; active: boolean; onPress: (() => void) | null }) {
-  const className = cn("whitespace-nowrap rounded-[3px] px-[3px] text-left text-[12.5px] leading-5 text-foreground", active && "bg-foreground/10 ring-1 ring-foreground/50");
+  const className = cn("whitespace-nowrap rounded-[var(--cl-radius-sm,3px)] px-[3px] text-left text-[12.5px] leading-5 text-foreground", active && "bg-foreground/10 ring-1 ring-foreground/50");
   if (text === null) return <span className={cn(className, "text-muted-foreground/60")} aria-hidden>·</span>;
   if (onPress === null) return <span className={className} style={style ?? undefined}>{text}</span>;
   return (

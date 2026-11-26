@@ -129,7 +129,7 @@ export function SegmentedBar({ props }: { props: Props }) {
         ref={grow}
         role="img"
         aria-label={summary}
-        className="flex h-2.5 w-full origin-left gap-[2px] overflow-hidden rounded-full bg-muted"
+        className="flex h-2.5 w-full origin-left gap-[2px] overflow-hidden rounded-[var(--cl-radius-sm,9999px)] bg-muted"
       >
         {parts.map((part, index) =>
           part.value > 0 ? (
@@ -156,7 +156,7 @@ export function SegmentedBar({ props }: { props: Props }) {
             )}
             onPointerEnter={() => setHover(index)}
           >
-            <span aria-hidden className="size-2 shrink-0 rounded-[2px]" style={{ background: part.color }} />
+            <span aria-hidden className="size-2 shrink-0 rounded-[var(--cl-radius-sm,2px)]" style={{ background: part.color }} />
             <span className="min-w-0 flex-1 truncate text-muted-foreground">{part.label}</span>
             <span className="font-medium tabular-nums text-foreground">{formatValue(part.value, unit)}</span>
             <span className="w-9 shrink-0 text-right tabular-nums text-muted-foreground">{share(index)}</span>

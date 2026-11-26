@@ -245,7 +245,7 @@ function StatusBar({ counts, label }: { counts: Readonly<Record<AcceptanceStatus
   const present = [...STATUS_ORDER].reverse().filter((status) => counts[status] > 0);
   if (present.length === 0) return null;
   return (
-    <div ref={grow} role="img" aria-label={label} className="flex h-1.5 w-full origin-left gap-[2px] overflow-hidden rounded-full bg-muted">
+    <div ref={grow} role="img" aria-label={label} className="flex h-1.5 w-full origin-left gap-[2px] overflow-hidden rounded-[var(--cl-radius-sm,9999px)] bg-muted">
       {present.map((status) => (
         <div
           key={status}
@@ -594,7 +594,7 @@ function Cell({ criterion, column, check, open, controls, onToggle, wide }: { cr
     >
       <StatusMark check={check} />
       {wide ? null : <span className="min-w-0 text-xs leading-4 text-foreground [overflow-wrap:anywhere]">{column}</span>}
-      {check.evidence.length > 0 ? <span aria-hidden className={cn("absolute right-1 top-1 size-1 rounded-full bg-foreground/45", wide ? "" : "static ml-0.5 shrink-0")} /> : null}
+      {check.evidence.length > 0 ? <span aria-hidden className={cn("absolute right-1 top-1 size-1 rounded-[var(--cl-radius-sm,9999px)] bg-foreground/45", wide ? "" : "static ml-0.5 shrink-0")} /> : null}
     </button>
   );
 }

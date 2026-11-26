@@ -70,9 +70,9 @@ interface RowContext {
 function Bar({ value, className }: { value: number | null; className?: string }) {
   const grow = useEntrance<HTMLDivElement>(GROW_X);
   return (
-    <span aria-hidden className={cn("h-1.5 shrink-0 overflow-hidden rounded-full bg-muted", className)}>
+    <span aria-hidden className={cn("h-1.5 shrink-0 overflow-hidden rounded-[var(--cl-radius-sm,9999px)] bg-muted", className)}>
       {value === null ? null : (
-        <span ref={grow} className={cn("block h-full origin-left rounded-full", TONE_FILL[coverageTone(value)])} style={{ width: `${value}%` }} />
+        <span ref={grow} className={cn("block h-full origin-left rounded-[var(--cl-radius-sm,9999px)]", TONE_FILL[coverageTone(value)])} style={{ width: `${value}%` }} />
       )}
     </span>
   );

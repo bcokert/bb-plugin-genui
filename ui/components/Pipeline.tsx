@@ -119,7 +119,7 @@ function Chevron({ open }: { open: boolean }) {
 
 function DetailChip({ detail }: { detail: string | null }) {
   if (detail === null) return null;
-  return <span className="shrink-0 rounded-full bg-muted px-1.5 text-[10.5px] font-medium leading-4 text-muted-foreground">{detail}</span>;
+  return <span className="shrink-0 rounded-[var(--cl-radius-sm,9999px)] bg-muted px-1.5 text-[10.5px] font-medium leading-4 text-muted-foreground">{detail}</span>;
 }
 
 /** An icon that opens `url` in a new tab: a job's or a run's page on the CI. */
@@ -134,14 +134,14 @@ function OutLink({ url, label }: { url: string; label: string }) {
 /** A job's bar on the run's axis; with no timeline, its length against the longest job. */
 function DurationBar({ job, span }: { job: PipelineJob; span: number | null }) {
   const grow = useEntrance<HTMLDivElement>(GROW_X);
-  if (span === null || job.ms === null || job.offset === null) return <div aria-hidden className="h-1 w-full rounded-full bg-muted/60" />;
+  if (span === null || job.ms === null || job.offset === null) return <div aria-hidden className="h-1 w-full rounded-[var(--cl-radius-sm,9999px)] bg-muted/60" />;
   const left = Math.min(100, (job.offset / span) * 100);
   const width = Math.max(0, Math.min(100 - left, (job.ms / span) * 100));
   return (
-    <div aria-hidden className="relative h-1 w-full overflow-hidden rounded-full bg-muted/60">
+    <div aria-hidden className="relative h-1 w-full overflow-hidden rounded-[var(--cl-radius-sm,9999px)] bg-muted/60">
       <div
         ref={grow}
-        className={cn("absolute inset-y-0 min-w-[2px] origin-left rounded-full", BAR_FILL[job.status])}
+        className={cn("absolute inset-y-0 min-w-[2px] origin-left rounded-[var(--cl-radius-sm,9999px)]", BAR_FILL[job.status])}
         style={{ left: `${left}%`, width: `${width}%` }}
       />
     </div>
@@ -344,7 +344,7 @@ function StageHeader({ stage, label }: { stage: PipelineStage; label: string }) 
   const count = `${formatNumber(stage.jobs.length)} ${stage.jobs.length === 1 ? "job" : "jobs"}`;
   return (
     <div className="flex min-w-0 items-center gap-1.5 text-xs leading-5 text-muted-foreground">
-      <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full", TONE_DOT[TONE[stage.status]])} />
+      <span aria-hidden className={cn("size-1.5 shrink-0 rounded-[var(--cl-radius-sm,9999px)]", TONE_DOT[TONE[stage.status]])} />
       <span className="min-w-0 truncate font-medium text-foreground">{label}</span>
       <span className="sr-only">, {STATUS_LABEL[stage.status]}</span>
       <span className="shrink-0 tabular-nums">{stage.ms === null || stage.ms === 0 ? count : `${count} · ${formatElapsed(stage.ms)}`}</span>
@@ -543,7 +543,7 @@ function Counts({ run }: { run: PipelineRun }) {
       {STATUS_ORDER.map((status) =>
         run.counts[status] > 0 ? (
           <span key={status} className="flex items-center gap-1.5 tabular-nums">
-            <span aria-hidden className={cn("size-2 rounded-full", TONE_DOT[TONE[status]])} />
+            <span aria-hidden className={cn("size-2 rounded-[var(--cl-radius-sm,9999px)]", TONE_DOT[TONE[status]])} />
             <span className={cn("font-medium", TONE_TEXT[TONE[status]] || "text-foreground")}>{formatNumber(run.counts[status])}</span>
             {COUNT_WORD[status]}
           </span>

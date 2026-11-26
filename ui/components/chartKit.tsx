@@ -203,7 +203,7 @@ export function SeriesLegend({ series, swatch = "square" }: { series: readonly S
             aria-hidden
             className={cn(
               "shrink-0",
-              swatch === "line" ? "h-0.5 w-3 rounded-full" : swatch === "dot" ? "size-2 rounded-full" : "size-2 rounded-[2px]",
+              swatch === "line" ? "h-0.5 w-3 rounded-[var(--cl-radius-sm,9999px)]" : swatch === "dot" ? "size-2 rounded-[var(--cl-radius-sm,9999px)]" : "size-2 rounded-[var(--cl-radius-sm,2px)]",
             )}
             style={{ background: entry.color }}
           />
@@ -264,7 +264,7 @@ export function TooltipRow({ color, name, value }: { color?: string; name: strin
     <div className="flex items-center justify-between gap-3 leading-5">
       <span className="inline-flex min-w-0 items-center gap-1.5 text-muted-foreground">
         {color === undefined ? null : (
-          <span aria-hidden className="size-2 shrink-0 rounded-[2px]" style={{ background: color }} />
+          <span aria-hidden className="size-2 shrink-0 rounded-[var(--cl-radius-sm,2px)]" style={{ background: color }} />
         )}
         <span className="truncate">{name}</span>
       </span>

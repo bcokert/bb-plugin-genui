@@ -100,7 +100,7 @@ function Chevron({ open }: { open: boolean }) {
 
 function Chip({ children, tone = "neutral", title }: { children: ReactNode; tone?: Tone; title?: string }) {
   return (
-    <span title={title} className={cn("shrink-0 rounded-full px-1.5 text-[10.5px] font-medium leading-4", TONE_PILL[tone])}>
+    <span title={title} className={cn("shrink-0 rounded-[var(--cl-radius-sm,9999px)] px-1.5 text-[10.5px] font-medium leading-4", TONE_PILL[tone])}>
       {children}
     </span>
   );
@@ -110,7 +110,7 @@ function SeverityPill({ severity }: { severity: Severity }) {
   return (
     <span
       className={cn(
-        "inline-flex w-[68px] shrink-0 justify-center rounded-full px-1.5 text-[10.5px] font-semibold uppercase leading-4 tracking-[0.03em]",
+        "inline-flex w-[68px] shrink-0 justify-center rounded-[var(--cl-radius-sm,9999px)] px-1.5 text-[10.5px] font-semibold uppercase leading-4 tracking-[0.03em]",
         severity === "critical" ? "bg-destructive text-destructive-foreground" : TONE_PILL[SEVERITY_TONE[severity]],
       )}
     >
@@ -155,7 +155,7 @@ function Strip({ label, parts }: { label: string; parts: readonly { key: string;
   const shown = parts.filter((part) => part.count > 0);
   return (
     <div className="flex min-w-0 flex-col gap-1.5">
-      <div ref={grow} role="img" aria-label={label} className="flex h-1.5 w-full origin-left gap-[2px] overflow-hidden rounded-full bg-muted">
+      <div ref={grow} role="img" aria-label={label} className="flex h-1.5 w-full origin-left gap-[2px] overflow-hidden rounded-[var(--cl-radius-sm,9999px)] bg-muted">
         {shown.map((part) => (
           <div key={part.key} className={cn("h-full min-w-[3px]", part.fill)} style={{ flex: `${part.count} 1 0` }} />
         ))}
@@ -163,7 +163,7 @@ function Strip({ label, parts }: { label: string; parts: readonly { key: string;
       <p aria-hidden className="m-0 flex flex-wrap gap-x-3.5 gap-y-0.5 text-xs leading-5 text-muted-foreground">
         {shown.map((part) => (
           <span key={part.key} className="flex items-center gap-1.5 tabular-nums">
-            <span className={cn("size-2 rounded-full", part.fill)} />
+            <span className={cn("size-2 rounded-[var(--cl-radius-sm,9999px)]", part.fill)} />
             <span className={cn("font-medium", part.ink || "text-foreground")}>{formatNumber(part.count)}</span>
             {part.word}
           </span>
@@ -254,7 +254,7 @@ function VulnerableRow({ item }: { item: VulnerablePackage }) {
             <ul id={`${id}-advisories`} aria-labelledby={`${id}-row`} className="m-0 flex min-w-0 list-none flex-col gap-1 pb-1.5 pl-[22px] pt-0.5">
               {item.advisories.map((advisory, index) => (
                 <li key={index} className="flex min-w-0 items-start gap-2 text-xs leading-5">
-                  <span aria-hidden className={cn("mt-[7px] size-1.5 shrink-0 rounded-full", TONE_DOT[SEVERITY_TONE[advisory.severity ?? item.severity]])} />
+                  <span aria-hidden className={cn("mt-[7px] size-1.5 shrink-0 rounded-[var(--cl-radius-sm,9999px)]", TONE_DOT[SEVERITY_TONE[advisory.severity ?? item.severity]])} />
                   <span className="flex min-w-0 flex-1 flex-col">
                     {advisory.url === null ? (
                       <span className="text-foreground [overflow-wrap:anywhere]">{advisory.title}</span>
@@ -407,7 +407,7 @@ function Group({ group, defaultOpen }: { group: OutdatedGroup; defaultOpen: bool
           className={cn("group flex w-full min-w-0 cursor-pointer items-center gap-2 rounded-md py-1 text-left text-xs leading-5", FOCUS_RING)}
         >
           <Chevron open={open} />
-          <span aria-hidden className={cn("size-2 shrink-0 rounded-full", GROUP_FILL[group.key])} />
+          <span aria-hidden className={cn("size-2 shrink-0 rounded-[var(--cl-radius-sm,9999px)]", GROUP_FILL[group.key])} />
           <span className="shrink-0 whitespace-nowrap text-[13px] font-semibold text-foreground">{GROUP_LABEL[group.key]}</span>
           <span className="tabular-nums text-muted-foreground">{formatNumber(group.packages.length)}</span>
           <span className="min-w-0 truncate text-muted-foreground">

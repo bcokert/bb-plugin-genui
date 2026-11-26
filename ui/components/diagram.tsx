@@ -239,7 +239,7 @@ export function DiagramDetails({ details, children }: { details: readonly Diagra
                   aria-controls={panelId}
                   onClick={() => toggle(candidate.key)}
                   className={cn(
-                    "max-w-full cursor-pointer truncate rounded-full px-2.5 py-0.5 text-xs transition-colors duration-150",
+                    "max-w-full cursor-pointer truncate rounded-[var(--cl-radius-lg,9999px)] px-2.5 py-0.5 text-xs transition-colors duration-150",
                     FOCUS_RING,
                     candidate.key === selected
                       ? "bg-foreground text-background"

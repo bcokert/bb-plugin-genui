@@ -385,7 +385,7 @@ function XYChart({
               return (
                 <div key={entry.name} className="flex items-center justify-between gap-3 leading-5">
                   <span className="inline-flex items-center gap-1.5 text-muted-foreground">
-                    <span aria-hidden className="size-2 rounded-[2px]" style={{ background: entry.color }} />
+                    <span aria-hidden className="size-2 rounded-[var(--cl-radius-sm,2px)]" style={{ background: entry.color }} />
                     {entry.name || "Value"}
                   </span>
                   <span className="font-medium tabular-nums text-foreground">
@@ -495,7 +495,7 @@ function Donut({ labels, values, unit }: { labels: string[]; values: (number | n
             )}
             onPointerEnter={() => setHover(index)}
           >
-            <span aria-hidden className="size-2 shrink-0 rounded-[2px]" style={{ background: colors[index] }} />
+            <span aria-hidden className="size-2 shrink-0 rounded-[var(--cl-radius-sm,2px)]" style={{ background: colors[index] }} />
             <span className="min-w-0 flex-1 truncate text-muted-foreground">{slice.label}</span>
             <span className="font-medium tabular-nums text-foreground">{formatValue(slice.value, unit)}</span>
             <span className="w-9 shrink-0 text-right tabular-nums text-muted-foreground">{share(index)}</span>

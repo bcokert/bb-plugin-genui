@@ -186,7 +186,7 @@ function AnsiText({ segments, base }: { segments: readonly AnsiSegment[]; base: 
         className={cn(
           segment.color !== null && ANSI_CLASS[segment.color],
           segment.bold && "font-semibold",
-          segment.inverse && "rounded-[2px] bg-[color-mix(in_oklch,currentColor_18%,transparent)]",
+          segment.inverse && "rounded-[var(--cl-radius-sm,2px)] bg-[color-mix(in_oklch,currentColor_18%,transparent)]",
         )}
       >
         {shorten(segment.text)}
@@ -383,7 +383,7 @@ function Disclosure({
 function Detail({ detail }: { detail: string | null }) {
   if (detail === null) return null;
   return (
-    <span className="mt-px shrink-0 rounded-full bg-muted px-1.5 text-[10.5px] font-medium leading-4 text-muted-foreground">
+    <span className="mt-px shrink-0 rounded-[var(--cl-radius-sm,9999px)] bg-muted px-1.5 text-[10.5px] font-medium leading-4 text-muted-foreground">
       {detail}
     </span>
   );
@@ -616,7 +616,7 @@ function Summary({ run, title }: { run: TestRun; title: string | null }) {
         ref={grow}
         role="img"
         aria-label={countsText(run.counts)}
-        className="flex h-1.5 w-full origin-left gap-[2px] overflow-hidden rounded-full bg-muted"
+        className="flex h-1.5 w-full origin-left gap-[2px] overflow-hidden rounded-[var(--cl-radius-sm,9999px)] bg-muted"
       >
         {parts.map((part) =>
           part.count > 0 ? (
@@ -628,7 +628,7 @@ function Summary({ run, title }: { run: TestRun; title: string | null }) {
         {parts.map((part) =>
           part.count > 0 || part.status !== "skipped" ? (
             <span key={part.status} className="flex items-center gap-1.5 tabular-nums">
-              <span aria-hidden className={cn("size-2 rounded-full", part.count > 0 ? part.fill : "bg-muted")} />
+              <span aria-hidden className={cn("size-2 rounded-[var(--cl-radius-sm,9999px)]", part.count > 0 ? part.fill : "bg-muted")} />
               <span className={cn("font-medium", part.count > 0 ? part.ink : "text-muted-foreground")}>{formatNumber(part.count)}</span>
               {part.label}
             </span>

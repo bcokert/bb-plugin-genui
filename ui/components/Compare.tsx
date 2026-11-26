@@ -58,20 +58,37 @@ const PANE_GAP = 8;
 const STACK_BELOW = 640;
 const ZOOM_STEP = 1.5;
 const BLINK_MS = 650;
-/** The changed-pixel tint: a fixed red-magenta, the convention of pixel-diff tools, readable on light and dark pages. */
-const CHANGED_RGB = [255, 0, 80] as const;
-const CHANGED_CSS = `rgb(${CHANGED_RGB.join(" ")})`;
+/**
+ * The changed-pixel tint. Under the Clarity design system it is the info colour (--cl-info: what
+ * changed is information, red is kept for errors); anywhere else, the red-magenta pixel-diff tools use.
+ */
+const CHANGED_FALLBACK = [255, 0, 80] as const;
+const CHANGED_CSS = "var(--cl-info, rgb(255 0 80))";
+
+/** --cl-info read back as sRGB (a canvas parses any colour syntax), or the fallback when the theme has none. */
+function changedRgb(): readonly [number, number, number] {
+  const value = getComputedStyle(document.documentElement).getPropertyValue("--cl-info").trim();
+  const context = value === "" ? null : document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  if (context === null) return CHANGED_FALLBACK;
+  context.canvas.width = 1;
+  context.canvas.height = 1;
+  context.fillStyle = "#000";
+  context.fillStyle = value;
+  context.fillRect(0, 0, 1, 1);
+  const [red, green, blue] = context.getImageData(0, 0, 1, 1).data;
+  return [red!, green!, blue!];
+}
 
 const RANGE = cn(
-  "h-1 w-full min-w-0 cursor-pointer appearance-none rounded-full",
-  "[&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-border [&::-webkit-slider-thumb]:bg-background [&::-webkit-slider-thumb]:shadow-[0_1px_3px_rgb(0_0_0/0.18)]",
-  "[&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border [&::-moz-range-thumb]:border-border [&::-moz-range-thumb]:bg-background",
+  "h-1 w-full min-w-0 cursor-pointer appearance-none rounded-[var(--cl-radius-sm,9999px)]",
+  "[&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-[var(--cl-radius-sm,9999px)] [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-border [&::-webkit-slider-thumb]:bg-background [&::-webkit-slider-thumb]:shadow-[0_1px_3px_rgb(0_0_0/0.18)]",
+  "[&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:rounded-[var(--cl-radius-sm,9999px)] [&::-moz-range-thumb]:border [&::-moz-range-thumb]:border-border [&::-moz-range-thumb]:bg-background",
   "focus-visible:outline-none focus-visible:[&::-webkit-slider-thumb]:ring-2 focus-visible:[&::-webkit-slider-thumb]:ring-ring/30",
 );
 
 /** The chip laid over a pane's corner: readable over any image. */
 const PANE_TAG =
-  "pointer-events-none absolute z-10 max-w-[calc(50%-0.75rem)] truncate rounded-[5px] bg-background/85 px-1.5 text-[10.5px] font-medium leading-[18px] text-foreground shadow-[0_1px_2px_rgb(0_0_0/0.12)]";
+  "pointer-events-none absolute z-10 max-w-[calc(50%-0.75rem)] truncate rounded-[var(--cl-radius-lg,5px)] bg-background/85 px-1.5 text-[10.5px] font-medium leading-[18px] text-foreground shadow-[0_1px_2px_rgb(0_0_0/0.12)]";
 
 export function Compare({ props }: { props: Props }) {
   const read = useMemo(() => readCompare(props.images), [props.images]);
@@ -205,9 +222,10 @@ function computeDiff(reference: HTMLImageElement, candidate: HTMLImageElement, p
     const context = canvas.getContext("2d");
     if (context !== null) {
       const tint = context.createImageData(grid.width, grid.height);
+      const changedColor = changedRgb();
       for (let pixel = 0; pixel < diff.mask.length; pixel++) {
         if (diff.mask[pixel] !== 1) continue;
-        tint.data.set([...CHANGED_RGB, 255], pixel * 4);
+        tint.data.set([...changedColor, 255], pixel * 4);
       }
       context.putImageData(tint, 0, 0);
       overlay = canvas.toDataURL("image/png");
@@ -441,7 +459,7 @@ function Identity({ role, image, size, differing }: { role: string; image: Compa
   return (
     <div className="flex min-w-0 flex-col gap-1 rounded-lg bg-surface-recessed/60 px-2.5 py-1.5">
       <div className="flex min-w-0 items-center gap-1.5">
-        <span className={cn("shrink-0 rounded-full px-1.5 text-[11px] font-medium leading-[18px]", TONE_PILL.neutral)}>{role}</span>
+        <span className={cn("shrink-0 rounded-[var(--cl-radius-sm,9999px)] px-1.5 text-[11px] font-medium leading-[18px]", TONE_PILL.neutral)}>{role}</span>
         {showLabel ? (
           <span className="min-w-0 truncate text-[13px] font-medium leading-5 text-foreground" title={image.label}>
             {image.label}
@@ -755,10 +773,10 @@ function Stage(props: StageProps) {
           <span aria-hidden className="absolute inset-y-0 left-1/2 w-[2px] -translate-x-1/2 bg-white shadow-[0_0_3px_rgb(0_0_0/0.45)]" />
           <span
             aria-hidden
-            className="absolute left-1/2 top-1/2 flex h-8 w-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center gap-[3px] rounded-full bg-white shadow-[0_0_0_1px_rgb(0_0_0/0.12),0_1px_4px_rgb(0_0_0/0.3)] transition-transform duration-150 group-active/divider:scale-110 motion-reduce:transition-none"
+            className="absolute left-1/2 top-1/2 flex h-8 w-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center gap-[3px] rounded-[var(--cl-radius-lg,9999px)] bg-white shadow-[0_0_0_1px_rgb(0_0_0/0.12),0_1px_4px_rgb(0_0_0/0.3)] transition-transform duration-150 group-active/divider:scale-110 motion-reduce:transition-none"
           >
-            <span className="h-3 w-px rounded-full bg-neutral-500" />
-            <span className="h-3 w-px rounded-full bg-neutral-500" />
+            <span className="h-3 w-px rounded-[var(--cl-radius-sm,9999px)] bg-neutral-500" />
+            <span className="h-3 w-px rounded-[var(--cl-radius-sm,9999px)] bg-neutral-500" />
           </span>
         </div>
       </div>
@@ -810,14 +828,14 @@ function Stage(props: StageProps) {
                   setView(viewOfRegion(region, pane, image));
                 }}
                 className={cn(
-                  "absolute cursor-zoom-in rounded-[3px] border-[1.5px] p-0 transition-[border-color,box-shadow] duration-150 hover:shadow-[0_0_0_3px_rgb(255_0_80/0.25)]",
-                  props.selected === position ? "border-foreground" : "border-[rgb(255_0_80)]",
+                  "absolute cursor-zoom-in rounded-[var(--cl-radius-sm,3px)] border-[1.5px] p-0 transition-[border-color,background-color] duration-150 hover:bg-[color-mix(in_oklch,var(--cl-info,rgb(255_0_80))_16%,transparent)]",
+                  props.selected === position ? "border-foreground" : "border-[var(--cl-info,rgb(255_0_80))]",
                 )}
                 style={{ left, top, width: boxWidth, height: boxHeight }}
               />
               <span
                 aria-hidden
-                className="pointer-events-none absolute rounded-sm bg-[rgb(255_0_80)] px-1 text-[10px] font-semibold leading-4 text-white"
+                className="pointer-events-none absolute rounded-sm bg-[var(--cl-info,rgb(255_0_80))] px-1 text-[10px] font-semibold leading-4 text-[var(--cl-on-bright,white)]"
                 style={{ left, top: top < 18 ? top + boxHeight + 2 : top - 18 }}
               >
                 {position + 1}
@@ -827,7 +845,7 @@ function Stage(props: StageProps) {
         }) ?? null}
         {paneState(referenceImage.status !== "ready" ? referenceImage : candidateImage, referenceImage.status !== "ready" ? reference.label : candidateLabel)}
         <span className={cn(PANE_TAG, "left-2 top-2 inline-flex items-center gap-1.5")}>
-          <span aria-hidden className="size-2 rounded-[2px]" style={{ background: CHANGED_CSS }} />
+          <span aria-hidden className="size-2 rounded-[var(--cl-radius-sm,2px)]" style={{ background: CHANGED_CSS }} />
           {diff.status === "ready" ? `Changed in ${candidateLabel}` : diff.status === "failed" ? "Difference unavailable" : "Computing the difference…"}
         </span>
       </div>

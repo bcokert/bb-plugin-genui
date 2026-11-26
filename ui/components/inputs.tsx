@@ -37,7 +37,7 @@ export const CAPTION = "text-xs leading-5 text-muted-foreground";
 
 /** One thumb style for both engines: a white knob with a hairline and a soft drop. */
 const THUMB =
-  "[&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-border [&::-webkit-slider-thumb]:bg-background [&::-webkit-slider-thumb]:shadow-[0_1px_3px_rgb(0_0_0/0.18)] [&::-webkit-slider-thumb]:transition-transform active:[&::-webkit-slider-thumb]:scale-110 [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border [&::-moz-range-thumb]:border-border [&::-moz-range-thumb]:bg-background [&::-moz-range-thumb]:shadow-[0_1px_3px_rgb(0_0_0/0.18)]";
+  "[&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-[var(--cl-radius-sm,9999px)] [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-border [&::-webkit-slider-thumb]:bg-background [&::-webkit-slider-thumb]:shadow-[0_1px_3px_rgb(0_0_0/0.18)] [&::-webkit-slider-thumb]:transition-transform active:[&::-webkit-slider-thumb]:scale-110 [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:rounded-[var(--cl-radius-sm,9999px)] [&::-moz-range-thumb]:border [&::-moz-range-thumb]:border-border [&::-moz-range-thumb]:bg-background [&::-moz-range-thumb]:shadow-[0_1px_3px_rgb(0_0_0/0.18)]";
 
 export function Slider({ props }: { props: Props }) {
   const { setValue } = useUiRuntime();
@@ -77,7 +77,7 @@ export function Slider({ props }: { props: Props }) {
           background: `linear-gradient(to right, var(--primary) ${fill}%, var(--muted) ${fill}%)`,
         }}
         className={cn(
-          "my-1 h-1 w-full cursor-pointer appearance-none rounded-full",
+          "my-1 h-1 w-full cursor-pointer appearance-none rounded-[var(--cl-radius-sm,9999px)]",
           THUMB,
           "focus-visible:outline-none focus-visible:[&::-webkit-slider-thumb]:ring-2 focus-visible:[&::-webkit-slider-thumb]:ring-ring/30",
         )}
@@ -101,13 +101,13 @@ export function Toggle({ props }: { props: Props }) {
     >
       <span
         className={cn(
-          "inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition-colors duration-150 group-focus-visible/switch:ring-1 group-focus-visible/switch:ring-ring",
+          "inline-flex h-5 w-9 shrink-0 items-center rounded-[var(--cl-radius-sm,9999px)] border transition-colors duration-150 group-focus-visible/switch:ring-1 group-focus-visible/switch:ring-ring",
           on ? "border-transparent bg-primary" : "border-border bg-muted",
         )}
       >
         <span
           className={cn(
-            "size-4 rounded-full bg-card shadow-sm transition-transform duration-150 motion-reduce:transition-none",
+            "size-4 rounded-[var(--cl-radius-sm,9999px)] bg-card shadow-sm transition-transform duration-150 motion-reduce:transition-none",
             on ? "translate-x-4" : "translate-x-0.5",
           )}
         />

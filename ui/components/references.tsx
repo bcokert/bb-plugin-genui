@@ -78,7 +78,7 @@ function useOpenUrl(): (href: string) => void {
 }
 
 /** The number on a source, pin or list row. */
-const MARKER = "flex size-5 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold leading-none tabular-nums";
+const MARKER = "flex size-5 shrink-0 items-center justify-center rounded-[var(--cl-radius-sm,9999px)] text-[11px] font-semibold leading-none tabular-nums";
 
 // ---------------------------------------------------------------------------
 // Entity
@@ -421,7 +421,7 @@ function SourceChip({ link, onOpen }: { link: Extract<SourceLink, { ok: true }>;
         title={link.path === null ? link.href : `${link.domain}/${link.path}`}
         onClick={onOpen}
         className={cn(
-          "inline-flex h-8 min-w-0 max-w-full items-center gap-1.5 rounded-full bg-surface-recessed pl-1.5 pr-3 text-xs text-foreground no-underline transition-colors duration-150 hover:bg-state-hover hover:duration-0 motion-reduce:transition-none",
+          "inline-flex h-8 min-w-0 max-w-full items-center gap-1.5 rounded-[var(--cl-radius-lg,9999px)] bg-surface-recessed pl-1.5 pr-3 text-xs text-foreground no-underline transition-colors duration-150 hover:bg-state-hover hover:duration-0 motion-reduce:transition-none",
           FOCUS_RING,
         )}
       >
@@ -522,13 +522,13 @@ function Pin({
         top: `clamp(${PIN_INSET}, ${point.y}%, calc(100% - ${PIN_INSET}))`,
       }}
       className={cn(
-        "group/pin absolute flex size-8 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full focus-visible:outline-none",
+        "group/pin absolute flex size-8 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-[var(--cl-radius-lg,9999px)] focus-visible:outline-none",
         selected || lit ? "z-[2]" : "z-[1]",
       )}
     >
       <span
         className={cn(
-          "flex size-7 items-center justify-center rounded-full text-xs font-semibold leading-none tabular-nums shadow-[0_1px_4px_rgb(0_0_0/0.35)] ring-2 transition-[transform,background-color,color] duration-150 motion-reduce:transition-none group-focus-visible/pin:ring-ring",
+          "flex size-7 items-center justify-center rounded-[var(--cl-radius-lg,9999px)] text-xs font-semibold leading-none tabular-nums shadow-[0_1px_4px_rgb(0_0_0/0.35)] ring-2 transition-[transform,background-color,color] duration-150 motion-reduce:transition-none group-focus-visible/pin:ring-ring",
           // A hairline of the opposite ink keeps a pin visible on light and dark pictures alike.
           selected ? "bg-foreground text-background ring-background" : "bg-background text-foreground ring-foreground/20",
           lit && "scale-110",

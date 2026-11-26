@@ -127,10 +127,10 @@ export function Timer({ props }: { props: Props }) {
         </span>
       </div>
       {countdown ? (
-        <div aria-hidden className="h-1 w-full overflow-hidden rounded-full bg-muted">
+        <div aria-hidden className="h-1 w-full overflow-hidden rounded-[var(--cl-radius-sm,9999px)] bg-muted">
           <div
             className={cn(
-              "h-full w-full origin-left rounded-full transition-transform ease-linear motion-reduce:transition-none",
+              "h-full w-full origin-left rounded-[var(--cl-radius-sm,9999px)] transition-transform ease-linear motion-reduce:transition-none",
               done ? "bg-success" : "bg-[var(--color-timeline-accent,var(--primary))]",
             )}
             style={{ transform: `scaleX(${ratio})`, transitionDuration: `${TICK_MS}ms` }}
@@ -263,7 +263,7 @@ export function Quiz({ props }: { props: Props }) {
               <li
                 key={index}
                 aria-label={`Question ${index + 1}: ${right ? "correct" : "incorrect"}`}
-                className={cn("size-2 rounded-full", right ? "bg-success" : "bg-destructive/70")}
+                className={cn("size-2 rounded-[var(--cl-radius-sm,9999px)]", right ? "bg-success" : "bg-destructive/70")}
               />
             );
           })}

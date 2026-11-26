@@ -115,7 +115,7 @@ function Avatar({ name, className }: { name: string; className?: string }) {
     <span
       title={name}
       className={cn(
-        "inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-muted text-[9.5px] font-semibold leading-none tracking-[0.02em] text-muted-foreground ring-2 ring-background",
+        "inline-flex size-5 shrink-0 items-center justify-center rounded-[var(--cl-radius-sm,9999px)] bg-muted text-[9.5px] font-semibold leading-none tracking-[0.02em] text-muted-foreground ring-2 ring-background",
         className,
       )}
     >
@@ -142,7 +142,7 @@ function Owners({ names }: { names: readonly string[] }) {
 
 function Pill({ tone, children, className }: { tone: Tone; children: ReactNode; className?: string }) {
   return (
-    <span className={cn("inline-flex w-fit shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-medium leading-4", TONE_PILL[tone], className)}>
+    <span className={cn("inline-flex w-fit shrink-0 items-center gap-1 whitespace-nowrap rounded-[var(--cl-radius-sm,9999px)] px-2 py-0.5 text-[11px] font-medium leading-4", TONE_PILL[tone], className)}>
       {children}
     </span>
   );
@@ -257,8 +257,8 @@ function StatusGlyph({ status }: { status: string }) {
 /** A label as a quiet chip, with its GitHub colour as a dot when it has one. */
 function LabelChip({ name, color }: { name: string; color: string | null }) {
   return (
-    <span className="inline-flex min-w-0 max-w-[11rem] items-center gap-1 rounded-full border border-border px-1.5 text-[10.5px] leading-[18px] text-muted-foreground">
-      {color === null ? null : <span aria-hidden className="size-1.5 shrink-0 rounded-full" style={{ background: color }} />}
+    <span className="inline-flex min-w-0 max-w-[11rem] items-center gap-1 rounded-[var(--cl-radius-sm,9999px)] border border-border px-1.5 text-[10.5px] leading-[18px] text-muted-foreground">
+      {color === null ? null : <span aria-hidden className="size-1.5 shrink-0 rounded-[var(--cl-radius-sm,9999px)]" style={{ background: color }} />}
       <span className="truncate">{name}</span>
     </span>
   );
@@ -268,8 +268,8 @@ function LiveDot({ agents }: { agents: number }) {
   const label = `${agents} ${agents === 1 ? "agent" : "agents"} working`;
   return (
     <span title={label} className="relative flex size-2 shrink-0">
-      <span aria-hidden className="absolute inset-0 animate-ping rounded-full bg-success/60 motion-reduce:animate-none" />
-      <span aria-hidden className="relative size-2 rounded-full bg-success" />
+      <span aria-hidden className="absolute inset-0 animate-ping rounded-[var(--cl-radius-sm,9999px)] bg-success/60 motion-reduce:animate-none" />
+      <span aria-hidden className="relative size-2 rounded-[var(--cl-radius-sm,9999px)] bg-success" />
       <span className="sr-only">{label}</span>
     </span>
   );
@@ -630,7 +630,7 @@ function roadmapRows(roadmap: RoadmapData, limit: number): { rows: RoadmapRow[];
 }
 
 function Diamond({ color, className }: { color: string; className?: string }) {
-  return <span aria-hidden className={cn("block size-2.5 rotate-45 rounded-[2px]", className)} style={{ background: color }} />;
+  return <span aria-hidden className={cn("block size-2.5 rotate-45 rounded-[var(--cl-radius-sm,2px)]", className)} style={{ background: color }} />;
 }
 
 /** One bar, growing from its start once on mount; progress fills from the left. */
@@ -662,7 +662,7 @@ function Bar({ item, roadmap, selected, onSelect }: { item: RoadmapItem; roadmap
       aria-hidden
       onClick={onSelect}
       className={cn(
-        "absolute top-1/2 h-4 min-w-1 origin-left -translate-y-1/2 cursor-pointer overflow-hidden rounded-[5px] transition-shadow duration-150",
+        "absolute top-1/2 h-4 min-w-1 origin-left -translate-y-1/2 cursor-pointer overflow-hidden rounded-[var(--cl-radius-lg,5px)] transition-shadow duration-150",
         item.late && "ring-1 ring-destructive",
         selected && "ring-2 ring-foreground/35",
       )}
@@ -673,7 +673,7 @@ function Bar({ item, roadmap, selected, onSelect }: { item: RoadmapItem; roadmap
         style={{ width: `${progress}%`, background: color, transitionTimingFunction: EASE_OUT_EXPO }}
       />
       {item.status === "planned" && progress === 0 ? (
-        <span className="absolute inset-0 rounded-[5px] border border-dashed" style={{ borderColor: color }} />
+        <span className="absolute inset-0 rounded-[var(--cl-radius-lg,5px)] border border-dashed" style={{ borderColor: color }} />
       ) : null}
     </button>
   );
@@ -799,7 +799,7 @@ function Legend({ roadmap }: { roadmap: RoadmapData }) {
     <p className="m-0 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[11px] leading-4 text-muted-foreground" aria-hidden>
       {statuses.map((status) => (
         <span key={status} className="inline-flex items-center gap-1.5">
-          <span className="block h-2 w-3 rounded-[3px]" style={{ background: ROADMAP_COLOR[status] }} />
+          <span className="block h-2 w-3 rounded-[var(--cl-radius-sm,3px)]" style={{ background: ROADMAP_COLOR[status] }} />
           {ROADMAP_STATUS_LABEL[status]}
         </span>
       ))}
@@ -867,7 +867,7 @@ function RoadmapList({
                         <span className="w-[6.75rem] shrink-0 truncate tabular-nums">
                           {item.milestone ? formatDay(item.start, roadmap.today) : formatRange(item.start, item.end, roadmap.today)}
                         </span>
-                        <span aria-hidden className="relative h-1.5 min-w-0 flex-1 rounded-full bg-muted">
+                        <span aria-hidden className="relative h-1.5 min-w-0 flex-1 rounded-[var(--cl-radius-sm,9999px)] bg-muted">
                           {item.milestone ? (
                             <span
                               className="absolute top-1/2 block size-1.5 -translate-x-1/2 -translate-y-1/2 rotate-45"
@@ -875,7 +875,7 @@ function RoadmapList({
                             />
                           ) : (
                             <span
-                              className="absolute inset-y-0 block min-w-[3px] overflow-hidden rounded-full"
+                              className="absolute inset-y-0 block min-w-[3px] overflow-hidden rounded-[var(--cl-radius-sm,9999px)]"
                               style={{
                                 left: `${axisShare(item.start, roadmap) * 100}%`,
                                 width: `${(axisShare(item.end + 1, roadmap) - axisShare(item.start, roadmap)) * 100}%`,
@@ -986,7 +986,7 @@ function Gantt({
               <span aria-hidden className={cn("pointer-events-none absolute inset-y-0 w-px", ACCENT_BG)} style={{ left: `${todayLeft}%` }} />
               <span
                 aria-hidden
-                className={cn("pointer-events-none absolute top-0.5 -translate-x-1/2 whitespace-nowrap rounded-full px-1.5 text-[10px] font-medium leading-4 text-background", ACCENT_BG)}
+                className={cn("pointer-events-none absolute top-0.5 -translate-x-1/2 whitespace-nowrap rounded-[var(--cl-radius-sm,9999px)] px-1.5 text-[10px] font-medium leading-4 text-background", ACCENT_BG)}
                 style={{ left: `${todayLeft}%` }}
               >
                 {formatDay(roadmap.today, roadmap.today)}
@@ -1086,11 +1086,11 @@ function HealthBar({ item }: { item: HealthItem }) {
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(item.progress)}
-        className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-muted"
+        className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-[var(--cl-radius-sm,9999px)] bg-muted"
       >
         <span
           ref={fill}
-          className={cn("block h-full origin-left rounded-full", tone === "neutral" ? ACCENT_BG : TONE_DOT[tone])}
+          className={cn("block h-full origin-left rounded-[var(--cl-radius-sm,9999px)]", tone === "neutral" ? ACCENT_BG : TONE_DOT[tone])}
           style={{ width: `${item.progress}%` }}
         />
       </span>
@@ -1114,7 +1114,7 @@ function HealthRow({ item, today }: { item: HealthItem; today: number }) {
         {item.note === null ? null : <Markdown content={item.note} className={cn(SMALL_PROSE, "text-muted-foreground")} />}
       </div>
       <Pill tone={tone} className="col-start-2 row-start-1 mt-0.5 justify-self-end @xl:justify-self-start">
-        <span aria-hidden className={cn("size-1.5 rounded-full", TONE_DOT[tone])} />
+        <span aria-hidden className={cn("size-1.5 rounded-[var(--cl-radius-sm,9999px)]", TONE_DOT[tone])} />
         {label}
       </Pill>
       <div className={cn("col-span-2 min-w-0 @xl:col-span-1 @xl:col-start-3 @xl:row-start-1 @xl:mt-0.5", item.progress === null && "hidden @xl:block")}>
@@ -1190,7 +1190,7 @@ export function Status({ props }: { props: Props }) {
             </>
           }
         />
-        <div role="img" aria-label={healthSummary(report)} className="flex h-1.5 w-full gap-[2px] overflow-hidden rounded-full bg-muted">
+        <div role="img" aria-label={healthSummary(report)} className="flex h-1.5 w-full gap-[2px] overflow-hidden rounded-[var(--cl-radius-sm,9999px)] bg-muted">
           {segments.map((segment) => (
             <span key={segment.status} className={cn("h-full min-w-[3px]", STRIP_FILL[segment.status])} style={{ flex: `${segment.count} 1 0` }} />
           ))}

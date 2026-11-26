@@ -350,7 +350,7 @@ export function usePanZoom(surface: HTMLElement | null, options: PanZoomOptions)
 const ZOOM_STEP = 1.5;
 
 export const VIEWER_BUTTON =
-  "flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2";
+  "flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-[var(--cl-radius-lg,9999px)] transition-colors focus-visible:outline-none focus-visible:ring-2";
 
 /**
  * A zoomable pane filling the viewer: `children` drawn at `content`'s size
@@ -417,7 +417,7 @@ export function ZoomPane({
       <div
         role="group"
         aria-label="Zoom"
-        className={cn("absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full p-1 backdrop-blur-md", TONES[tone].bar)}
+        className={cn("absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-[var(--cl-radius-lg,9999px)] p-1 backdrop-blur-md", TONES[tone].bar)}
       >
         <button type="button" aria-label="Zoom out" title="Zoom out (−)" disabled={!zoom.zoomed} onClick={() => zoom.zoomBy(1 / ZOOM_STEP)} className={cn(button, "disabled:opacity-40")}>
           <Icon name="ZoomOut" aria-hidden className="size-4" />
@@ -792,7 +792,7 @@ export function ExpandButton({ label, onOpen, className }: { label: string; onOp
         onOpen(event.currentTarget);
       }}
       className={cn(
-        "absolute z-10 flex size-7 cursor-zoom-in items-center justify-center rounded-full bg-black/55 text-white shadow-[0_1px_3px_rgb(0_0_0/0.3)] backdrop-blur-sm transition-colors duration-150 hover:bg-black/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:size-8",
+        "absolute z-10 flex size-7 cursor-zoom-in items-center justify-center rounded-[var(--cl-radius-lg,9999px)] bg-black/55 text-white shadow-[0_1px_3px_rgb(0_0_0/0.3)] backdrop-blur-sm transition-colors duration-150 hover:bg-black/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:size-8",
         className,
       )}
     >

@@ -88,7 +88,7 @@ export const TONE_TEXT: Record<Tone, string> = {
   good: "text-success",
   warn: "text-warning-text",
   bad: "text-destructive",
-  info: "text-[var(--color-timeline-accent,var(--primary))]",
+  info: "text-[var(--cl-info,var(--color-timeline-accent,var(--primary)))]",
 };
 
 /** Status-dot fill per tone. */
@@ -97,7 +97,7 @@ export const TONE_DOT: Record<Tone, string> = {
   good: "bg-success",
   warn: "bg-warning",
   bad: "bg-destructive",
-  info: "bg-[var(--color-timeline-accent,var(--primary))]",
+  info: "bg-[var(--cl-info,var(--color-timeline-accent,var(--primary)))]",
 };
 
 /** Pill surface per tone: a faint wash of the tone, no border. */
@@ -106,7 +106,7 @@ export const TONE_PILL: Record<Tone, string> = {
   good: "bg-success/12 text-success",
   warn: "bg-warning/14 text-warning-text",
   bad: "bg-destructive/10 text-destructive",
-  info: "bg-[color-mix(in_oklch,var(--color-timeline-accent,var(--primary))_12%,transparent)] text-[var(--color-timeline-accent,var(--primary))]",
+  info: "bg-[color-mix(in_oklch,var(--cl-info,var(--color-timeline-accent,var(--primary)))_12%,transparent)] text-[var(--cl-info,var(--color-timeline-accent,var(--primary)))]",
 };
 
 export function tone(value: Value | undefined): Tone {
