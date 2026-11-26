@@ -163,7 +163,7 @@ export function Choice({ props }: { props: Props }) {
                   "h-7 cursor-pointer rounded-md px-3 text-[13px] transition-[color,background-color,box-shadow] duration-150",
                   FOCUS_RING,
                   selected
-                    ? "bg-background font-medium text-foreground shadow-[0_1px_2px_rgb(0_0_0/0.08),0_0_0_0.5px_var(--border)]"
+                    ? "bg-[var(--surface-selected)] font-medium text-[var(--cl-text-strong,var(--foreground))]"
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
