@@ -283,16 +283,15 @@ export default async function plugin(bb: BbPluginApi) {
   // resolves configure before it asks instruction contributors, within the
   // same session resolution, so the code-work section below reaches exactly
   // the sessions that get the other three. Bounded; oldest forgotten first.
+  const AGENT_ONLY_PLUGINS = new Set(["workflows"]);
   const personThreads = new Set<string>();
   bb.agents.configure((context) => {
-    // Only sessions whose replies a person reads in chat: not threads another
-    // agent spawned (their reply goes back to that agent) and not threads a
-    // plugin runs (workflows, automations), except the user's side chats and
-    // the subthreads `bb genui ask` opens to try a prompt.
+    // Every session a person reads gets the card instructions: their own
+    // threads, side chats, threads agents spawn (Bdon opens those) and
+    // automation threads. Only threads a workflow runs are agent-only: their
+    // output goes back to the workflow script.
     const forPerson =
-      context.pluginMetadata.audience === "person" ||
-      (context.thread.parentThreadId === null &&
-        (context.origin.pluginId === null || context.origin.pluginId === "side-chat"));
+      context.pluginMetadata.audience === "person" || !AGENT_ONLY_PLUGINS.has(context.origin.pluginId ?? "");
     personThreads.delete(context.thread.id);
     if (!forPerson) return { tools: [], skills: [] };
     personThreads.add(context.thread.id);
